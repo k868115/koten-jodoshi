@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スパルタカス古典〜助動詞編〜</title>
+<meta name="description" content="共通テスト直前の高校3年生が、古典文法の助動詞を文の中で訳し分ける練習をするアプリ。典型例文82文を一語残らず品詞分解してから現代語に訳し、別の文で訳し分けを確かめる。縦書きの本文、助動詞一覧表、識別問題、苦手の復習、提出用PDFがある。古文文法の総仕上げドリル。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 「古典助動詞の訳し分け」（1年生用）の共テ直前版。朱＝区切りと誤り、藍＝正解と書き込み、金＝合格。本文は明朝の縦書き、操作はゴシック。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ec,#141518);--paper:light-dark(#fffefb,#1d1f24);--ink:light-dark(#1b1b1f,#ecebe6);
+--mute:light-dark(#66655f,#a3a298);--line:light-dark(#dcd8cc,#33363d);--tl:light-dark(#8d8a80,#6d6c66);--head:light-dark(#e4e3df,#2b2d33);
+--shu:light-dark(#c9351a,#ff7a5c);--ai:light-dark(#1f4f8f,#86b4f2);--aiw:light-dark(#e6eef9,#1b2a40);--shuw:light-dark(#fbe7e2,#3a1f1a);--gold:light-dark(#946a08,#e0b040);--btn:light-dark(#1f3f73,#345f9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button[disabled]{cursor:default}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,30px) max(3vw,14px) 56px}
+h1,h2,h3,.m{font-family:"Shippori Mincho",serif}
+h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:34px 0 12px}
+p{margin:0 0 10px}.mut{color:var(--mute);font-size:14px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.pad{padding:clamp(14px,2.4vw,24px)}
+.main,.sub,.chip{min-height:46px;border-radius:10px;padding:0 18px}
+.main{border:0;background:var(--btn);color:#fff;font-weight:700}
+.sub{border:1px solid var(--line);background:var(--paper)}
+.chip{border:1.5px solid var(--line);background:var(--paper);font-size:15px;min-height:44px;padding:6px 14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.right{background:var(--aiw)!important;border-color:var(--ai)!important;color:var(--ai)}
+.wrong{background:var(--shuw)!important;border-color:var(--shu)!important;color:var(--shu)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sb{justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 縦書き本文 */
+.vt{writing-mode:vertical-rl;width:100%;height:var(--h,480px);overflow-x:auto;overflow-y:hidden;padding:22px 18px;font:600 clamp(22px,3vw,28px)/2.35 "Shippori Mincho",serif;letter-spacing:.04em}
+.vt .p{color:var(--mute)}
+.g{display:inline-block;position:relative;width:1em;height:.42em;vertical-align:middle;cursor:pointer}
+.g::before{content:"";position:absolute;inset:-.4em -.3em}
+.g::after{content:"";position:absolute;top:50%;left:50%;width:.22em;margin-left:-.11em;border-top:2px dotted var(--tl)}
+.g:hover::after{width:.6em;margin-left:-.3em}
+.g.on::after,.g.ok::after,.g.miss::after,.g.extra::after,.sl::after{width:1.45em;margin-left:-.725em;border-top:4px solid var(--shu);border-radius:2px;transform:rotate(-22deg)}
+.g.ok::after{border-top-color:var(--ai)}.g.miss,.g.extra{background:var(--shuw);border-radius:4px}.g.miss::after{border-top-style:dashed}.g.extra::after{opacity:.35}
+.w{display:inline-block;position:relative;line-height:1.15;border-radius:6px}
+.w .lb{position:absolute;top:0;left:100%;margin-left:.1em;font:500 .44em/1.05 "Zen Kaku Gothic New",sans-serif;color:var(--ai);white-space:nowrap;letter-spacing:0}
+.w.bad .lb{color:var(--shu)}.w.cur{background:var(--shuw);box-shadow:-3px 0 0 var(--shu)}
+.w.goal{box-shadow:3px 0 0 var(--shu)}.w.cur.goal{box-shadow:3px 0 0 var(--shu),-3px 0 0 var(--shu)}
+.sl{display:inline-block;position:relative;width:1em;height:.5em;vertical-align:middle}.sl::after{content:"";position:absolute;top:50%;left:50%}
+.vt mark,.gm mark{background:var(--shuw);color:var(--shu);border-radius:4px;box-shadow:3px 0 0 var(--shu)}.gm mark{box-shadow:0 2px 0 var(--shu)}
+.gm{font:600 18px/1.8 "Shippori Mincho",serif}
+/* 画面の枠 */
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.bar .t{font:700 18px/1.4 "Shippori Mincho",serif;flex:1 1 12em}
+.prog{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--shu)}
+.play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.play>.s{order:2}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none;font-size:14px}.steps li{padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.steps .now{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}.steps .did{background:var(--aiw);border-color:var(--ai);color:var(--ai)}
+.qw{font:800 clamp(26px,4vw,34px)/1.15 "Shippori Mincho",serif}.qk{font-weight:700;font-size:17px;margin-left:6px}
+.trail{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px;font-size:13px}.trail span{padding:2px 10px;border-radius:99px;background:var(--aiw);color:var(--ai)}.trail .x{background:var(--shuw);color:var(--shu)}.trail .now{background:none;border:1.5px dashed var(--shu);color:var(--shu)}
+.fb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:13px 15px;border-radius:10px;background:var(--shuw)}.fb.good{background:var(--aiw)}.fb p{margin:0;flex:1 1 13em;font-size:15px}.fb b{font:700 18px/1.5 "Shippori Mincho",serif}
+details.tip{margin-top:14px;font-size:15px;border-top:1px solid var(--line)}details.tip summary{cursor:pointer;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.tips{margin:0;padding-left:1.3em}.tips li{margin-bottom:5px}
+.opts{display:grid;gap:9px}.opts button{text-align:left;min-height:50px;padding:10px 15px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);font:600 17px/1.5 "Shippori Mincho",serif}.opts button:not([disabled]):hover{border-color:var(--ink)}
+textarea,.fld{width:100%;font:500 17px/1.8 "Zen Kaku Gothic New",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}.fld{min-height:48px}
+/* 分類図・選択表 */
+.tree{display:grid;padding:4px 0 2px;overflow-x:auto}
+.nd{display:flex;flex-direction:column;align-items:center;position:relative;padding-top:10px}
+.nd::before{content:"";position:absolute;top:0;left:var(--l,50%);right:var(--r,50%);border-top:1.5px solid var(--tl)}
+.nd::after{content:"";position:absolute;top:0;left:50%;height:10px;border-left:1.5px solid var(--tl)}
+.nd.root{padding-top:0}.nd.root::before,.nd.root::after{display:none}
+.lab{writing-mode:vertical-rl;font-size:13px;line-height:1.25;padding:3px 1px}.lab small{color:var(--mute)}
+.dn{flex:1 0 9px;width:0;border-left:1.5px solid var(--tl)}
+.vb{writing-mode:vertical-rl;display:flex;align-items:center;gap:5px;width:calc(100% - 4px);max-width:50px;min-height:44px;padding:9px 0;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);justify-content:center}
+.vb:not([disabled]):hover{border-color:var(--ink)}.vb b{font:700 16px/1.15 "Shippori Mincho",serif;letter-spacing:.06em}.vb small{font-size:13px;color:var(--mute);line-height:1.1}
+.rack{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:flex-start}.rack .vb{width:50px;flex:none;min-height:104px}
+.scroll{overflow-x:auto}
+.jt{display:grid;direction:rtl;grid-template-columns:repeat(var(--n),44px);width:max-content;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.jc{direction:ltr;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 0;font-size:13px;line-height:1.3;text-align:center}
+.jc.g1{font-weight:700;color:var(--shu);background:var(--shuw)}.jc.v{writing-mode:vertical-rl}
+.jc .vb{width:38px;min-height:84px}
+.yt{display:grid;direction:rtl;grid-template-columns:54px minmax(96px,150px) 66px;border:1.5px solid var(--tl);border-radius:6px;overflow:hidden;width:max-content;margin:0 auto;max-width:100%}
+.yc{direction:ltr;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;font-size:13px;min-height:54px}
+.yh{background:var(--head)}.yv{font:700 18px/1.3 "Shippori Mincho",serif}.yn{color:var(--mute)}
+.yb{writing-mode:vertical-rl;direction:ltr;min-height:60px;border:2px solid transparent;border-bottom-color:var(--line);background:var(--shuw);font:700 19px/1.4 "Shippori Mincho",serif;padding:6px 0}.yb:hover{border-color:var(--shu)}
+/* 一覧表：縦組みの表（1行＝1語、右から左へ） */
+.big{writing-mode:vertical-rl;inline-size:min-content;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.45}
+.big th,.big td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 7px;font-weight:500;text-align:center;vertical-align:middle;white-space:nowrap}
+.big thead th{position:sticky;right:0;background:var(--head);z-index:2;font-size:14px}
+.big .kd{background:var(--paper);font-weight:700}.big .bs{font:800 20px/1.3 "Shippori Mincho",serif;color:var(--shu);background:var(--shuw)}
+.big .f{font:600 17px/1.35 "Shippori Mincho",serif}.big .im,.big .cn{text-align:start}.big .cn div{white-space:normal;height:176px}.big .im i{font-style:normal;color:var(--shu)}.big .im b{font-weight:700}
+.big .im div{white-space:nowrap}
+.sbt{font-size:.68em}.rack.aux .vb{width:62px;min-height:132px}.rack.aux .vb b{font-size:21px}.yo{color:var(--mute);font-weight:500}.tiles{display:flex;flex-wrap:wrap;gap:9px}
+.tbs{overflow:auto;height:min(1120px,calc(100vh - 32px));height:min(1120px,calc(100dvh - 32px))}
+.big thead th{box-shadow:-2px 0 0 var(--tl)}.big .bs{position:sticky;top:0;z-index:1;box-shadow:0 2px 0 var(--tl)}.big thead th:nth-child(2){top:0;z-index:3;box-shadow:-2px 2px 0 var(--tl)}
+.hid{cursor:pointer;background:var(--shu)!important;color:transparent!important;opacity:.82}.hid *{color:transparent!important;visibility:hidden}
+/* 縦書きの活用表：1行＝1語、右から左へ。続けて接続・意味も縦に並べる */
+.vc{writing-mode:vertical-rl;height:506px;width:100%;overflow-x:auto;overflow-y:hidden;font-size:16px;line-height:1.6;padding-bottom:6px}
+.vk{height:100%;border-collapse:collapse;line-height:1.35;border:1.5px solid var(--tl)}.vk th,.vk td{border:1px solid var(--line);text-align:center;vertical-align:middle;padding:3px 9px;white-space:nowrap}
+.vk thead th{background:var(--head);font-size:14px;font-weight:500;padding:3px 5px}.vk td{font:700 19px/1.3 "Shippori Mincho",serif}.vk tbody th{font:800 21px/1.3 "Shippori Mincho",serif;color:var(--shu);background:var(--shuw)}.vk td.ty{font:500 14px/1.3 "Zen Kaku Gothic New",sans-serif}
+.vk td.q{background:var(--shuw);outline:2.5px solid var(--shu);outline-offset:-3px}.ho{color:var(--shu)}
+.vk.sq td,.vk.sq tbody th{font-size:var(--z);padding:1px 7px}.vk.sq td.ty,.vk.sq thead th{font-size:13px;padding:2px 4px}
+.vx{padding-block-start:16px}.vx h4{display:block;margin:0;margin-block:8px 2px;font:700 15px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--mute)}.vx p{margin:0;padding-inline-start:1em}.vx b{font-weight:700}.vx i{font-style:normal;color:var(--shu)}.vx .nt{font-size:14px;color:var(--mute);margin-block-start:10px}
+.rt td{vertical-align:middle;white-space:normal;text-align:start}.rt td div{white-space:normal}.rt .a{font-size:17px;height:44%}.rt tbody th{font-size:18px}.rt .b{font:500 14px/1.5 "Zen Kaku Gothic New",sans-serif;height:36%}
+.vt.sm{--h:400px}.sl.fx{height:.78em}.sl.fx::after{border-top-color:var(--ink)}
+.fig{margin-top:16px;padding:4px 20px 16px}.fig summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 18px/1.4 "Shippori Mincho",serif}.fig .vc>.vk:not(:first-child){margin-block-start:22px}.f2 .a{height:72%}
+.gl{margin-top:10px;padding:14px 16px;font-size:15px}.gl summary{cursor:pointer;font-weight:700}.gl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:6px 0 0}.gl dt{font:700 16px/1.6 "Shippori Mincho",serif;max-width:9em}.gl dd{margin:0}.gl p{margin:8px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.vb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.rack.big1 .vb{width:62px;min-height:92px}.rack.big1 .vb b{font-size:20px}.rack.long .vb{width:auto;min-width:52px;max-width:92px;height:236px;padding:12px 9px;justify-content:flex-start;text-align:start}.rack.long .vb b{font-size:16px;line-height:1.45;letter-spacing:.02em}
+/* ToDo */
+.todo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:15px 16px;margin-bottom:12px}
+.lv{font:800 17px "Shippori Mincho",serif;color:#fff;background:var(--btn);border-radius:10px;padding:7px 10px}.done>.lv{background:light-dark(#1f4f8f,#2d5f9f)}.lock{opacity:.62}.lock>.lv{background:#77756d}
+.todo b{font:700 18px/1.4 "Shippori Mincho",serif;display:block}
+.exl{grid-column:1/-1;display:grid;gap:8px;margin-top:6px}
+.exl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;min-height:52px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.exl button:hover{border-color:var(--shu)}.exl .st{font-size:13px;color:var(--mute);white-space:nowrap}.exl .st.ok{color:var(--ai);font-weight:700}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:20}.dlg{max-width:480px;width:100%;padding:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;z-index:30;width:max-content;max-width:92vw}
+.rank{font:800 58px/1 "Shippori Mincho",serif;color:var(--shu)}.rank small{font-size:24px}
+.rv{border-top:1px solid var(--line);padding:12px 0}.rv:first-child{border:0}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}.play>.s{order:0}.play>.s:has(.vt){order:-1}.play .vt{--h:270px}}
+@media(max-width:600px){.lab{font-size:12px}.vb b{font-size:15px}.rack .vb{width:46px}.ct th{font-size:12px;padding:6px 1px}.ct td{padding:7px 1px;font-size:15px}.todo{grid-template-columns:auto minmax(0,1fr)}.todo>.bt{grid-column:1/-1}.todo>.bt button{width:100%}}
+@media(max-width:900px){.play .vt{--h:290px}.gl summary{min-height:32px}.play>.tb{order:-1}}
+/* 正誤のしるし */
+.mk{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:25;pointer-events:none;display:grid;justify-items:center;width:clamp(130px,17vw,180px);animation:mkout .25s .65s forwards}.mk.x{animation-delay:.9s}
+.mk svg{width:100%;overflow:visible;filter:drop-shadow(0 0 7px var(--paper)) drop-shadow(0 0 7px var(--paper))}.mk path{fill:none;stroke:var(--ai);stroke-width:12;stroke-linecap:round;stroke-dasharray:1;animation:mkdraw .34s cubic-bezier(.4,0,.2,1) backwards}
+.mk.x path{stroke:var(--shu);animation-duration:.14s}.mk.x path.b{animation-delay:.16s}.mk.x svg{animation:mkshake .3s .3s}
+.mk b{margin-top:-4px;padding:3px 16px;border-radius:99px;background:var(--ai);color:var(--paper);font:700 17px/1.5 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}.mk.x b{background:var(--shu)}
+@keyframes mkdraw{from{stroke-dashoffset:1;opacity:0}15%{opacity:1}to{stroke-dashoffset:0}}@keyframes mkout{to{opacity:0;scale:1.08}}@keyframes mkshake{25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
+/* トップ */
+.nb{display:inline-block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,4vw,48px);align-items:center;margin-bottom:8px}
+.four{display:grid;direction:rtl;grid-template-columns:repeat(4,minmax(0,1fr));padding:18px 8px;height:clamp(290px,31vw,350px)}
+.four>div{direction:ltr;writing-mode:vertical-rl;display:flex;flex-direction:column;justify-content:center;gap:6px;border-left:1px solid var(--line);padding:0 4px}.four>div:last-child{border-left:0}
+.four .o{font:600 clamp(20px,2.7vw,30px)/1.5 "Shippori Mincho",serif}.four .o b{color:var(--shu);font-weight:800;font-size:1.35em}.four .y{font-size:clamp(14px,1.6vw,18px);line-height:1.5}.four .y b{color:var(--ai)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:12px}
+.un{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-align:left;padding:14px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.un:hover{border-color:var(--shu)}
+.un .n{grid-row:1/4;font:800 20px/1.2 "Shippori Mincho",serif;color:var(--shu);min-width:1.9em}.un .nm{font:700 17px/1.4 "Shippori Mincho",serif}.un .wd{font-size:15px;color:var(--mute)}
+.pips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.pips i{font-style:normal;font-size:13px;padding:1px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}.pips .on{background:var(--aiw);border-color:var(--ai);color:var(--ai)}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.tot .sheet{padding:18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.tot b{font:700 19px/1.4 "Shippori Mincho",serif}.tot button{margin-top:auto}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.four{height:250px}}
+input,textarea{-webkit-user-select:text;user-select:text}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+{
+/* ---------- 助動詞の一覧 ----------
+   [id, 基本形, 接続の分類, 種類, 意味[], 未然〜命令[], 活用の型, 接続（くわしく）, 訳[]（意味と同じ順）, 注意] */
+const JD=[
+['る','る','未然形','受身・尊敬|自発・可能',['受身','尊敬','自発','可能'],['れ','れ','る','るる','るれ','れよ'],'下二段型','四段・ナ変・ラ変動詞の未然形',['〜れる・〜られる','〜なさる・お〜になる','自然と〜れる・つい〜してしまう','〜できる'],'自発・可能のときは命令形がない'],
+['らる','らる','未然形','受身・尊敬|自発・可能',['受身','尊敬','自発','可能'],['られ','られ','らる','らるる','らるれ','られよ'],'下二段型','四段・ナ変・ラ変以外の動詞の未然形',['〜れる・〜られる','〜なさる・お〜になる','自然と〜れる・つい〜してしまう','〜できる'],'自発・可能のときは命令形がない'],
+['す','す','未然形','使役・尊敬',['使役','尊敬'],['せ','せ','す','する','すれ','せよ'],'下二段型','四段・ナ変・ラ変動詞の未然形',['〜せる・〜させる','お〜になる・〜なさる'],'尊敬になるのは下に尊敬語があるとき'],
+['さす','さす','未然形','使役・尊敬',['使役','尊敬'],['させ','させ','さす','さする','さすれ','させよ'],'下二段型','四段・ナ変・ラ変以外の動詞の未然形',['〜せる・〜させる','お〜になる・〜なさる'],'尊敬になるのは下に尊敬語があるとき'],
+['しむ','しむ','未然形','使役・尊敬',['使役','尊敬'],['しめ','しめ','しむ','しむる','しむれ','しめよ'],'下二段型','活用語の未然形',['〜せる・〜させる','お〜になる・〜なさる'],'漢文訓読の文に多い'],
+['ず','ず','未然形','打消',['打消'],['（ず）・ざら','ず・ざり','ず','ぬ・ざる','ね・ざれ','ざれ'],'特殊型','活用語の未然形',['〜ない'],'「ざら・ざり…」の列は主に下に助動詞が続くとき'],
+['む','む（ん）','未然形','推量',['推量','意志','適当・勧誘','仮定・婉曲'],['○','○','む','む','め','○'],'四段型','活用語の未然形',['〜だろう','〜う・〜よう・〜つもりだ','〜がよい・〜てください','〜としたら・〜ような'],'「ん」とも書く'],
+['むず','むず（んず）','未然形','推量',['推量','意志','適当・勧誘','仮定・婉曲'],['○','○','むず','むずる','むずれ','○'],'サ変型','活用語の未然形',['〜だろう','〜う・〜よう・〜つもりだ','〜がよい・〜てください','〜としたら・〜ような'],'「むとす」が変化。「む」より強い'],
+['まし','まし','未然形','推量',['反実仮想','ためらいの意志','実現不可能な希望'],['ましか・（ませ）','○','まし','まし','ましか','○'],'特殊型','活用語の未然形',['もし〜としたら…だろうに','〜しようかしら','できれば〜ならよかったのに'],'「〜せば…まし」「〜ましかば…まし」の形に注意'],
+['じ','じ','未然形','打消推量',['打消推量','打消意志'],['○','○','じ','じ','じ','○'],'無変化型','活用語の未然形',['〜ないだろう・〜まい','〜ないつもりだ・〜まい'],'「む」の打消'],
+['まほし','まほし','未然形','希望',['希望'],['（まほしく）・まほしから','まほしく・まほしかり','まほし','まほしき・まほしかる','まほしけれ','○'],'形容詞型','活用語の未然形',['〜たい'],'「あらまほし」は一語の形容詞のことがある'],
+['ゆ','ゆ','未然形','奈良時代',['受身','可能','自発'],['え','え','ゆ','ゆる','ゆれ','○'],'下二段型','活用語の未然形',['〜れる・〜られる','〜できる','自然と〜れる'],'平安時代の「る」にあたる'],
+['らゆ','らゆ','未然形','奈良時代',['可能'],['らえ','○','○','○','○','○'],'下二段型','動詞「寝（ぬ）」の未然形だけ',['〜できる'],'平安時代の「らる」にあたる'],
+['き','き','連用形','過去',['過去'],['（せ）','○','き','し','しか','○'],'特殊型','活用語の連用形（カ変・サ変には未然形にも）',['〜た'],'直接経験した過去'],
+['けり','けり','連用形','過去',['過去','詠嘆'],['（けら）','○','けり','ける','けれ','○'],'ラ変型','活用語の連用形',['〜た・〜たそうだ','〜たなあ・〜ことよ'],'人から聞いた過去。和歌・会話では詠嘆に注意'],
+['つ','つ','連用形','完了',['完了','強意','並列'],['て','て','つ','つる','つれ','てよ'],'下二段型','活用語の連用形',['〜た・〜てしまう・〜てしまった','きっと〜・たしかに〜','〜たり〜たり'],'人為的・意志的な動作につくことが多い'],
+['ぬ','ぬ','連用形','完了',['完了','強意','並列'],['な','に','ぬ','ぬる','ぬれ','ね'],'ナ変型','活用語の連用形',['〜た・〜てしまう・〜てしまった','きっと〜・たしかに〜','〜たり〜たり'],'自然な・無意志の作用につくことが多い'],
+['たり完','たり','連用形','完了',['完了','存続'],['たら','たり','たり','たる','たれ','（たれ）'],'ラ変型','活用語の連用形',['〜た・〜てしまった','〜ている・〜てある'],'「て＋あり」が変化'],
+['けむ','けむ（けん）','連用形','過去推量',['過去推量','過去の原因推量','過去の伝聞・婉曲'],['○','○','けむ','けむ','けめ','○'],'四段型','活用語の連用形',['〜ただろう','（どうして）〜たのだろう','〜たとかいう・〜たような'],'「らむ」の過去版'],
+['たし','たし','連用形','希望',['希望'],['（たく）・たから','たく・たかり','たし','たき・たかる','たけれ','○'],'形容詞型','活用語の連用形',['〜たい'],'「めでたし」などの一部と区別する'],
+['らむ','らむ（らん）','終止形','現在推量',['現在推量','現在の原因推量','伝聞・婉曲'],['○','○','らむ','らむ','らめ','○'],'四段型','活用語の終止形（ラ変型には連体形）',['今ごろは〜ているだろう','（どうして）〜ているのだろう','〜とかいう・〜ような'],'目の前にない今を思いやる'],
+['らし','らし','終止形','推定',['推定'],['○','○','らし','らし','らし','○'],'無変化型','活用語の終止形（ラ変型には連体形）',['〜らしい・〜にちがいない'],'はっきりした根拠のある推量'],
+['めり','めり','終止形','推定',['推定','婉曲'],['○','（めり）','めり','める','めれ','○'],'ラ変型','活用語の終止形（ラ変型には連体形）',['（見たところ）〜ようだ','〜ようだ・〜ように思われる'],'目で見たことが根拠'],
+['べし','べし','終止形','推量',['推量','意志','当然・義務','適当・勧誘','可能','命令'],['（べく）・べから','べく・べかり','べし','べき・べかる','べけれ','○'],'形容詞型','活用語の終止形（ラ変型には連体形）',['〜だろう・〜そうだ','〜う・〜よう・〜つもりだ','〜はずだ・〜なければならない','〜がよい','〜できる','〜せよ'],'「む」より強く、確信がある'],
+['まじ','まじ','終止形','打消推量',['打消推量','打消意志','打消当然','不適当・禁止','不可能'],['（まじく）・まじから','まじく・まじかり','まじ','まじき・まじかる','まじけれ','○'],'形容詞型','活用語の終止形（ラ変型には連体形）',['〜ないだろう・〜まい','〜ないつもりだ・〜まい','〜はずがない','〜ないのがよい・〜てはならない','〜できそうもない'],'「べし」の打消'],
+['なり伝','なり','終止形','伝聞・推定',['伝聞','推定'],['○','（なり）','なり','なる','なれ','○'],'ラ変型','活用語の終止形（ラ変型には連体形）',['〜そうだ・〜という','（聞いたところ）〜ようだ'],'耳で聞いたことが根拠'],
+['なり断','なり','体言・連体形','断定',['断定','所在・存在'],['なら','なり・に','なり','なる','なれ','（なれ）'],'形容動詞型','体言・活用語の連体形（助詞・副詞にもつく）',['〜だ・〜である','〜にいる・〜にある'],'連用形「に」は「に（や・も）あり」「にて」「にして」の形で使う'],
+['たり断','たり','体言','断定',['断定'],['たら','たり・と','たり','たる','たれ','たれ'],'形容動詞型','体言',['〜だ・〜である'],'漢語や官職名につくことが多い'],
+['り','り','その他','完了',['完了','存続'],['ら','り','り','る','れ','（れ）'],'ラ変型','四段動詞の已然形・サ変動詞の未然形（命令形とする説もある）',['〜た・〜てしまった','〜ている・〜てある'],'e段の音の下にある「ら・り・る・れ」'],
+['ごとし','ごとし','その他','比況',['比況','例示'],['（ごとく）','ごとく','ごとし','ごとき','○','○'],'形容詞型','体言・活用語の連体形・助詞「が」「の」',['〜ようだ','〜ような・〜など'],'同じ意味の「ごとくなり」「やうなり」もある']];
+/* 種類別（教科書の章の順）に並べるときの順序 */
+const ORD_IMI=['る','らる','す','さす','しむ','ず','き','けり','つ','ぬ','たり完','り','む','むず','けむ','らむ','べし','まし','らし','めり','なり伝','じ','まじ','たし','まほし','なり断','たり断','ごとし','ゆ','らゆ'];
+
+/* ---------- 単元 ---------- */
+const UNITS=[
+{id:'u1',no:'1',name:'受身・尊敬・自発・可能',ids:['る','らる'],tips:['「…に…る・らる」で「に」が動作の相手を示す → 受身','下に打消や反語がある → 可能（鎌倉時代以後は肯定文でも可能になる）','「思ふ・思ひ出づ・泣く」など心の動きを表す動詞の下 → 自発','主語が身分の高い人・「仰す」など敬語動詞の下 → 尊敬','「れ給ふ・られ給ふ」の「れ・られ」は尊敬にならない']},
+{id:'u2',no:'2',name:'使役・尊敬',ids:['す','さす','しむ'],tips:['すぐ下に尊敬語（給ふ・おはします など）がない → 必ず使役','すぐ下に尊敬語がある → 多くは尊敬','尊敬語があっても「誰々に（させる）」と使役の相手がいれば使役']},
+{id:'u3',no:'3',name:'打消',ids:['ず'],tips:['未然形についていれば打消「ず」','「ぬ」が体言の前にあって未然形接続 → 打消の連体形','「ね」が「ば・ど」の前にあって未然形接続 → 打消の已然形','「ざら・ざり・ざる・ざれ」は「ず＋あり」。下に助動詞が続くときに使う']},
+{id:'u4',no:'4',name:'過去',ids:['き','けり'],tips:['「き」は自分が直接経験した過去、「けり」は人から聞いた過去','和歌・会話文の「けり」、「なりけり」の「けり」→ 詠嘆を考える','「し」は過去「き」の連体形、「しか」は已然形']},
+{id:'u5',no:'5-1',name:'完了（つ・ぬ）',ids:['つ','ぬ'],tips:['下に「べし・む」がある（つべし・ぬべし・てむ・なむ）→ 強意','下に「き・けり」がある（てき・にき・てけり・にけり）→ 完了','「〜つ〜つ」「〜ぬ〜ぬ」と並ぶ → 並列','「ぬ」は連用形につけば完了、未然形につけば打消']},
+{id:'u6',no:'5-2',name:'完了（たり・り）',ids:['たり完','り'],tips:['「〜ている・〜てある」と訳せる（動作や状態が続いている）→ 存続','続いているとは考えにくい → 完了','「り」は四段の已然形・サ変の未然形（e段の音）につく。「サ未四已（さみしい）」と覚える']},
+{id:'u7',no:'6-1',name:'推量（む・むず）',ids:['む','むず'],tips:['文末で主語が一人称（私）→ 意志','文末で主語が二人称（あなた）→ 適当・勧誘。「こそ…め」「てむ・なむ」に多い','文末で主語が三人称 → 推量','文中の連体形：「む＋は・に・には」→ 仮定、「む＋体言」→ 婉曲']},
+{id:'u8',no:'6-2',name:'過去推量・現在推量',ids:['けむ','らむ'],tips:['「けむ」は過去のこと、「らむ」は今のことを推し量る','「など・なに・どうして」など疑問の語や、理由を述べる部分がある → 原因推量','すぐ下に体言がある → 伝聞・婉曲','目の前にない今の様子を思いやる → 現在推量']},
+{id:'u9',no:'6-3',name:'推量（べし）',ids:['べし'],tips:['主語が一人称 → 意志、二人称 → 適当・勧誘・命令、三人称 → 推量','「〜はずの」と訳せる（連体形に多い）→ 当然','「〜できる」と訳せる（打消を伴うことが多い）→ 可能','「ぬべし・つべし」→ べしは推量になることが多い']},
+{id:'u10',no:'6-4',name:'反実仮想・推定',ids:['まし','らし','めり'],tips:['「〜せば…まし」「〜ましかば…まし」→ 反実仮想（事実と反対のことを仮定）','「何・いかに・や」など疑問の語とともに → ためらいの意志','「らし」は根拠になる事実が近くに書いてある','「めり」は見たことが根拠。言い切りを避けるだけなら婉曲']},
+{id:'u11',no:'7',name:'伝聞・推定',ids:['なり伝','なり断'],learn:['なり伝'],tips:['終止形（ラ変型は連体形）につく「なり」→ 伝聞・推定','体言・連体形につく「なり」→ 断定','「声・音・鳴く・聞く」など耳に関する語がある → 推定','人から聞いた話・世間の話 → 伝聞']},
+{id:'u12',no:'8',name:'打消推量',ids:['じ','まじ'],tips:['「じ」は「む」の打消、「まじ」は「べし」の打消','主語が一人称 → 打消意志、三人称 → 打消推量','「〜はずがない」→ 打消当然、「〜てはならない」→ 不適当・禁止、「〜できそうもない」→ 不可能']},
+{id:'u13',no:'9',name:'希望',ids:['たし','まほし'],tips:['「たし」は連用形、「まほし」は未然形につく','「めでたし」「あらまほし（理想的だ）」は一語の形容詞のことがある']},
+{id:'u14',no:'10',name:'断定',ids:['なり断','たり断'],tips:['場所を表す語＋「なる」＋体言 → 所在・存在（〜にある）','それ以外は断定（〜である）','「に＋（や・も・か）＋あり」の「に」は断定の連用形','体言＋「たり」→ 断定、連用形＋「たり」→ 完了・存続']},
+{id:'u15',no:'11',name:'比況',ids:['ごとし'],tips:['「まるで〜のようだ」とたとえている → 比況','「たとえば〜のような・〜など」と例を挙げている → 例示']},
+{id:'u16',no:'12',name:'奈良時代の助動詞',ids:['ゆ','らゆ'],tips:['「ゆ・らゆ」は平安時代の「る・らる」にあたる','下に打消がある → 可能','「おぼゆ・聞こゆ・見ゆ」の「ゆ」はこの助動詞のなごり']}];
+
+/* ---------- 典型例文 ----------
+   [単元, 出典, 読み, 補足, 品詞分解, 訳（【】＝目標の助動詞にあたる部分）, [[正しい訳し方, ほかの選択肢…], 根拠]…]
+   品詞分解：語/コード。動詞＝行種類.活用形.基本形、形容詞＝ク|シク.形.基本形、形容動詞＝ナリ.形.基本形、
+   助動詞＝!意味.形.id（*は訳し分けの目標）、「|」は別解。 */
+const SRC=[
+['u1','更級日記','荻＝をぎ','','軒近き/ク.体.軒近し 荻/名 の/格 いみじく/シク.用.いみじ 風/名 に/格 吹か/カ四.未.吹く れ/*受身.用.る て/接助 、 砕けまどふ/ハ四.体 が/格|接助 、','軒の近くの荻が、ひどく風に【吹かれ】て、砕け乱れているのが、',
+ [[['吹かれて','お吹きになって','つい吹いてしまって','吹くことができて'],'「風に」の「に」が、吹くという動作をしかけてくる相手を示しているので受身。']]],
+['u1','枕草子・七二','舅＝しうと／婿＝むこ','「ありがたし」＝めったにない','ありがたき/ク.体.ありがたし もの/名 、 舅/名 に/格 ほめ/マ下二.未.ほむ らるる/*受身.体.らる 婿/名 。','めったにないもの、それは舅に【ほめられる】婿だ。',
+ [[['ほめられる婿','おほめになる婿','ほめることができる婿','自然とほめてしまう婿'],'「舅に」が、ほめる動作をする相手。婿はほめる側ではなく、ほめられる側なので受身。']]],
+['u1','大鏡','','','か/代 の/格 大納言/名 、 いづれ/代 の/格 船/名 に/格 か/係 乗ら/ラ四.未.乗る る/*尊敬.終.る べき/!推量.体.べし 。','あの大納言は、どの船に【お乗りになる】のだろうか。',
+ [[['お乗りになるのだろうか','乗せられるのだろうか','乗ることができるのだろうか','自然と乗ってしまうのだろうか'],'主語が「大納言」という身分の高い人。動作をする人を高めているので尊敬。']]],
+['u1','更級日記','','','住みなれ/ラ下二.用.住みなる し/!過去.体.き ふるさと/名 かぎりなく/ク.用.かぎりなし 思ひ出で/ダ下二.未.思ひ出づ らる/*自発.終.らる 。','長く住み慣れた家のことが、この上なく自然と【思い出される】。',
+ [[['自然と思い出される','人に思い出される','お思い出しになる','思い出すことができる'],'「思ひ出づ」は心の動きを表す動詞。思い出そうとしなくても、ひとりでにそうなるので自発。']]],
+['u1','徒然草・五五','旨＝むね','「旨とす」＝中心とする','家/名 の/格 造りやう/名 は/係 、 夏/名 を/格 旨/名 と/格 す/サ変.終.す べし/!適当・勧誘|当然・義務.終.べし 。 冬/名 は/係 いかなる/ナリ|連体.体.いかなり 所/名 に/格 も/係 住ま/マ四.未.住む る/*可能.終.る 。','家の造り方は、夏向きを第一にするのがよい。冬はどんな所にでも【住むことができる】。',
+ [[['住むことができる','お住みになる','住まわれてしまう','自然と住んでしまう'],'「どんな所にも」と続くので「住める」の意。鎌倉時代以後は、打消を伴わなくても可能を表す。']]],
+['u1','更級日記','寝＝い（名詞・眠ること）','','恐ろしく/シク.用.恐ろし て/接助 寝/名 も/係 ね/ナ下二.未.ぬ られ/*可能.未.らる ず/!打消.終.ず 。','恐ろしくて、【眠ることもできない】。',
+ [[['眠ることもできない','お眠りにならない','人に眠られない','つい眠ってしまわない'],'すぐ下に打消の「ず」がある。「る・らる＋打消」は可能（〜できない）。']]],
+['u2','竹取物語','妻＝め／嫗＝おうな','','妻/名 の/格 嫗/名 に/格 あづけ/カ下二.用.あづく て/接助 養は/ハ四.未.養ふ す/*使役.終.す 。','妻である嫗に預けて【育てさせる】。',
+ [[['育てさせる','お育てになる','育てられる'],'下に尊敬語がないので使役。育てさせる相手（嫗）もはっきりしている。']]],
+['u2','竹取物語','裳＝も','「髪上げ」＝成人の儀式。「さうす」＝手配する','髪上げ/名 など/副助 さうし/サ変.用.さうす て/接助 、 髪/名 上げ/ガ下二.未.上ぐ させ/*使役.用.さす 、 裳/名 着す/サ下二.終.着す 。','髪上げの儀式などをあれこれ手配して、髪を【結い上げさせ】、裳を着せる。',
+ [[['結い上げさせ','お結い上げになり','結い上げられ'],'下に尊敬語がない「さす」は使役。まわりの者に髪を上げさせている。']]],
+['u2','徒然草・一四二','法＝のり／不便＝ふびん','「罪なふ」＝罰する','人/名 を/格 苦しめ/マ下二.用.苦しむ 、 法/名 を/格 犯さ/サ四.未.犯す しめ/*使役.用.しむ て/接助 、 それ/代 を/格 罪なは/ハ四.未.罪なふ ん/!仮定・婉曲.体.む 事/名 、 不便/名|形動 の/格 わざ/名 なり/!断定.終.なり断 。','人を苦しめて法を【犯させ】ておいて、それを罰するようなことは、気の毒な行いである。',
+ [[['犯させて','お犯しになって','犯されて'],'下に尊敬語がないので使役。「人を（追いつめて）犯させる」という関係。']]],
+['u2','平家物語','','','「 君/名|代 は/係 あ/代 の/格 松原/名 へ/格 入ら/ラ四.未.入る せ/*尊敬.用.す 給へ/ハ四.命.給ふ 。 」','「殿はあの松原へ【お入り】ください。」',
+ [[['お入りください','入らせてください','入れられてください'],'すぐ下に尊敬語「給ふ」があり、「誰かに入らせる」という相手もいないので尊敬。']]],
+['u2','大鏡','大井河＝おほゐがは／逍遥＝せうえう','「逍遥す」＝気ままに遊ぶ','入道殿/名 の/格 大井河/名 に/格 逍遥せ/サ変.未.逍遥す させ/*尊敬.用.さす 給ひ/ハ四.用.給ふ し/!過去.体.き に/格|接助 、','入道殿が大井河で舟遊びを【なさっ】た時に、',
+ [[['舟遊びをなさった時に','舟遊びをさせた時に','舟遊びをさせられた時に'],'すぐ下に「給ふ」。主語は「入道殿」（藤原道長）で、二重に高めた言い方。']]],
+['u2','大鏡','駅＝むまや／御宿り＝おほんやどり','','明石/名 の/格 駅/名 と/格 いふ/ハ四.体.いふ 所/名 に/格 御宿りせ/サ変.未.御宿りす しめ/*尊敬.用.しむ 給ひ/ハ四.用.給ふ て/接助 、','明石の駅という所に【お泊まりになっ】て、',
+ [[['お泊まりになって','お泊まらせになって','泊められなさって'],'すぐ下に「給ふ」があり、泊まらせる相手も書かれていないので尊敬。']]],
+['u3','方丈記','','','ゆく/カ四.体.ゆく 河/名 の/格 流れ/名 は/係 絶え/ヤ下二.未.絶ゆ ず/*打消.用.ず して/接助 、 しかも/接 もと/名 の/格 水/名 に/!断定.用.なり断 あら/ラ変.未.あり ず/*打消.終.ず 。','流れゆく川の流れは【絶えることがなく】て、それでいてもとの水【ではない】。',
+ [[['絶えることがなくて','絶えてしまって','絶えるだろうが'],'未然形「絶え」についた打消。下に「して」が続くので連用形。'],[['もとの水ではない','もとの水であった','もとの水であるだろう'],'未然形「あら」についた打消。「に…あらず」で「〜ではない」。']]],
+['u3','伊勢物語・九','','','京/名 に/格 は/係 見え/ヤ下二.未.見ゆ ぬ/*打消.体.ず 鳥/名 なれ/!断定.已.なり断 ば/接助 、 みな人/名 見知ら/ラ四.未.見知る ず/*打消.終.ず 。','都では【見かけない】鳥なので、そこにいる人は誰も【見知らない】。',
+ [[['見かけない鳥','見かけた鳥','見えてしまう鳥'],'「見え」だけでは未然形か連用形かわからない。下の体言「鳥」に続くので連体形→打消「ず」の連体形「ぬ」（完了の「ぬ」なら連体形は「ぬる」）。'],[['見知らない','見知っていた','見知ってしまった'],'未然形「見知ら」についた打消の終止形。']]],
+['u4','土佐日記','','','京/名 より/格 下り/ラ四.用.下る し/*過去.体.き 時/名 に/格 、 みな人/名 、 子ども/名 なかり/ク.用.なし き/*過去.終.き 。','都から【下った】時には、誰も子どもが【いなかった】。',
+ [[['下った時に','下る時に','下るだろう時に'],'「し」は過去「き」の連体形。下の体言「時」にかかる。'],[['いなかった','いないだろう','いないのか'],'筆者が自分で経験した過去なので「けり」ではなく「き」。']]],
+['u4','大鏡','清涼殿＝せいりやうでん','','清涼殿/名 の/格 御前/名 の/格 梅/名 の/格 木/名 の/格 枯れ/ラ下二.用.枯る たり/!完了|存続.用.たり完 しか/*過去.已.き ば/接助 、','清涼殿の前の梅の木が【枯れてしまったので】、',
+ [[['枯れてしまったので','枯れてしまうならば','枯れてしまうだろうから'],'「しか」は「き」の已然形。已然形＋「ば」で「〜ので」（未然形＋「ば」なら「〜ならば」）。']]],
+['u4','竹取物語','翁＝おきな','','今/名 は/係 昔/名 、 竹取/名 の/格 翁/名 と/格 いふ/ハ四.体.いふ もの/名 あり/ラ変.用.あり けり/*過去.終.けり 。','今となっては昔のことだが、竹取の翁という者が【いたそうだ】。',
+ [[['いたそうだ','いるのだなあ','いるだろう'],'物語の語り出し。語り手が人づてに聞いた昔の話なので、伝え聞いた過去。']]],
+['u4','更級日記','生ひなる＝おひなる（成長する）','会話文','「 いと/副 うつくしう/シク.用.うつくし 生ひなり/ラ四.用.生ひなる に/!完了.用.ぬ けり/*詠嘆.終.けり 。 」','「とてもかわいらしく【成長したことだなあ】。」',
+ [[['成長したことだなあ','成長したそうだ','成長するだろう'],'会話文で、目の前の相手の成長に今はじめて気づいて驚いている。気づきの「けり」＝詠嘆。']]],
+['u4','万葉集・巻三','草枕＝くさまくら（「旅」の枕詞）','','人/名 も/係 なき/ク.体.なし 空しき/シク.体.空し 家/名 は/係 草枕/名 旅/名 に/格 まさり/ラ四.用.まさる て/接助 苦しかり/シク.用.苦し けり/*詠嘆.終.けり','妻もいないがらんとした家は、旅にもまして【つらいことだなあ】。',
+ [[['つらいことだなあ','つらかったそうだ','つらいだろう'],'和歌の「けり」は詠嘆がほとんど。作者の今の気持ちを詠んでいる。']]],
+['u4','古今集・巻四','木の間＝このま','「かげ」＝光。「心づくし」＝さまざまに物思いをすること','木/名 の/格 間/名 より/格 もりくる/カ変.体.もりく 月/名 の/格 かげ/名 見れ/マ上一.已.見る ば/接助 心づくし/名 の/格 秋/名 は/係 来/カ変.用.来 に/!完了.用.ぬ けり/*詠嘆.終.けり','木々の間からもれてくる月の光を見ると、物思いをさせる秋が【来たのだなあ】。',
+ [[['来たのだなあ','来たそうだ','来るだろう'],'和歌。月の光を見て秋の訪れに気づいた感動を表す詠嘆。']]],
+['u5','竹取物語','','','なよ竹/名 の/格 かぐや姫/名 と/格 つけ/カ下二.用.つく つ/*完了.終.つ 。','なよ竹のかぐや姫と【名づけた】。',
+ [[['名づけた','きっと名づけるだろう','名づけたり'],'下に推量の語も並ぶ語もなく、名づけ終えたことを表すので完了。']]],
+['u5','徒然草・三〇','墳＝つか','「すく」＝鋤で掘り返す','古き/ク.体.古し 墳/名 は/係 すか/カ四.未.すく れ/!受身.用.る て/接助 田/名 と/格 なり/ラ四.用.なる ぬ/*完了.終.ぬ 。','古い墓は鋤で掘り返されて、田んぼに【なってしまう】。',
+ [[['なってしまう','ならない','きっとなるだろう'],'連用形「なり」についている「ぬ」なので打消ではなく完了。']]],
+['u5','方丈記','罪障＝ざいしやう','（雪が）','積もり/ラ四.用.積もる 消ゆる/ヤ下二.体.消ゆ さま/名 、 罪障/名 に/格 たとへ/ハ下二.用.たとふ つ/*強意.終.つ べし/!推量|可能|当然・義務.終.べし 。','（雪が）積もっては消えていく様子は、【きっと】人の罪にたとえられるだろう。',
+ [[['きっとたとえられるだろう','たとえてしまった','たとえたりするだろう'],'「つべし」の形。まだ起きていないことを強く言い切る強意（確述）。']]],
+['u5','土佐日記','','','黒き/ク.体.黒し 雲/名 にはかに/ナリ.用.にはかなり 出で来/カ変.用.出で来 ぬ/*完了.終.ぬ 。 風/名 吹き/カ四.用.吹く ぬ/*強意.終.ぬ べし/!推量.終.べし 。','黒い雲が急に【出て来た】。【きっと】風が吹くだろう。',
+ [[['出て来た','出て来ない','きっと出て来るだろう'],'文がここで終わり、もう起きたことを述べているので完了。'],[['きっと吹くだろう','吹いてしまった','吹かないだろう'],'「ぬべし」の形なので強意。同じ「ぬ」でも、下に「べし」があるかどうかで訳が変わる。']]],
+['u5','源平盛衰記','','「組んづ」は「組みつ」の音が変わった形','組ん/マ四.用.組む づ/*並列.終.つ 組ま/マ四.未.組む れ/!受身.用.る つ/*並列.終.つ 、 討ち/タ四.用.討つ つ/!並列.終.つ 討た/タ四.未.討つ れ/!受身.用.る つ/!並列.終.つ 、','【組んだり】【組まれたり】、討ったり討たれたり、',
+ [[['組んだり','組んでしまった','きっと組んで'],'「〜つ〜つ」と同じ形が並んでいるので並列。'],[['組まれたり','組まれてしまった','きっと組まれて'],'「組んづ」と対になっている並列。']]],
+['u5','平家物語','','（扇が）','白波/名 の/格 上/名 に/格 ただよひ/ハ四.用.ただよふ 、 うき/カ四.用.うく ぬ/*並列.終.ぬ しづみ/マ四.用.しづむ ぬ/*並列.終.ぬ ゆら/ラ四.未.ゆる れ/!受身.用.る けれ/!過去.已.けり ば/接助 、','（扇が）白波の上に漂って、【浮いたり】【沈んだり】揺られていたので、',
+ [[['浮いたり','浮いてしまった','浮かない'],'「うきぬ」と「しづみぬ」が並ぶ並列。'],[['沈んだり','沈んでしまった','沈まない'],'「うきぬ」と対になっている並列。']]],
+['u5','徒然草・二四一','成ず＝じやうず','「成ず」＝成しとげる','こ/代 の/格 事/名 か/代 の/格 事/名 、 怠ら/ラ四.未.怠る ず/!打消.用.ず 成じ/サ変.用.成ず て/*強意.未.つ む/!意志.終.む 。','この事もあの事も、怠けずに【きっと】成しとげよう。',
+ [[['きっと成しとげよう','成しとげてしまった','成しとげたり'],'「てむ」の形なので強意。「て」は接続助詞ではなく「つ」の未然形。']]],
+['u5','伊勢物語・九','乾飯＝かれいひ','「ほとぶ」＝水分でふやける','乾飯/名 の/格 上/名 に/格 涙/名 落とし/サ四.用.落とす て/接助 ほとび/バ上二.用.ほとぶ に/*完了.用.ぬ けり/!過去.終.けり 。','乾飯の上に涙を落として、（乾飯は）【ふやけてしまった】。',
+ [[['ふやけてしまった','きっとふやけるだろう','ふやけなかった'],'「にけり」の形。下に過去の助動詞があるので完了。']]],
+['u6','竹取物語','皇子＝みこ','「おはす」＝いらっしゃる','くらもち/名 の/格 皇子/名 おはし/サ変.用.おはす たり/*完了.終.たり完 。','くらもちの皇子が【いらっしゃった】。',
+ [[['いらっしゃった','いらっしゃっている最中だ','いらっしゃるだろう'],'「やって来た」という一度の出来事なので完了。']]],
+['u6','方丈記','五十＝いそぢ','「世を背く」＝出家する','五十/名 の/格 春/名 を/格 迎へ/ハ下二.用.迎ふ て/接助 、 家/名 を/格 出で/ダ下二.用.出づ て/接助 世/名 を/格 背け/カ四.已|命.背く り/*完了.終.り 。','五十歳の春を迎えて、出家して俗世を【離れた】。',
+ [[['離れた','離れている途中だ','離れることができる'],'出家したという一回の出来事なので完了。四段動詞の已然形「背け」（e段）についている。']]],
+['u6','伊勢物語・九','','「おもしろし」＝趣がある','そ/代 の/格 沢/名 に/格 かきつばた/名 いと/副 おもしろく/ク.用.おもしろし 咲き/カ四.用.咲く たり/*存続.終.たり完 。','その沢に、かきつばたがとても美しく【咲いている】。',
+ [[['咲いている','咲き終えた','咲くだろう'],'今、目の前で咲いた状態が続いているので存続。']]],
+['u6','伊勢物語・九','五月＝さつき／つごもり＝月末','','富士/名 の/格 山/名 を/格 見れ/マ上一.已.見る ば/接助 、 五月/名 の/格 つごもり/名 に/格 、 雪/名 いと/副 白う/ク.用.白し 降れ/ラ四.已|命.降る り/*存続.終.り 。','富士山を見ると、五月の末だというのに、雪がとても白く【降り積もっている】。',
+ [[['降り積もっている','降り終えた','降ることができる'],'山に雪が積もった状態が続いているので存続。「降れ」は四段の已然形（e段）。']]],
+['u7','枕草子・二八〇','香炉峰＝かうろほう','','少納言/名 よ/間助|終助 、 香炉峰/名 の/格 雪/名 いかなら/ナリ.未.いかなり む/*推量.終|体.む 。','少納言よ、香炉峰の雪は【どうだろう】。',
+ [[['どうだろう','どうしよう','どうするのがよい'],'主語は「雪」＝三人称。文末の「む」で主語が三人称なので推量。']]],
+['u7','竹取物語','','','か/代 の/格 もと/名 の/格 国/名 より/格 迎へ/名 に/格 人々/名 まうで来/カ変.未.まうで来 むず/*推量.終.むず 。','あのもとの国（月の都）から、迎えに人々が【参るだろう】。',
+ [[['参るだろう','参ろう','参るのがよい'],'主語は「人々」＝三人称なので推量。']]],
+['u7','伊勢物語・七八','','「さぶらふ」＝お仕えする','こよひ/名 は/係 、 ここ/代 に/格 さぶらは/ハ四.未.さぶらふ む/*意志.終.む 。','今夜は、ここに【お仕えしよう】。',
+ [[['お仕えしよう','お仕えするだろう','お仕えしてください'],'主語は話し手自身＝一人称なので意志。']]],
+['u7','竹取物語','往ぬ＝いぬ','「いづち」＝どちら','いづち/代 も/係 いづち/代 も/係 足/名 の/格 向き/カ四.用.向く たら/!完了|存続.未.たり完 む/*仮定・婉曲.体.む 方/名 へ/格 往な/ナ変.未.往ぬ むず/*意志.終.むず 。','どこへでも、足の【向いたような】方へ【行こう】。',
+ [[['足の向いたような方','足の向くだろう、方','足を向けるつもりの方'],'文中で、すぐ下に体言「方」がある連体形なので婉曲。'],[['行こう','行くだろう','行ってください'],'主語は「私」＝一人称で、文末にあるので意志。']]],
+['u7','徒然草・六','','','子/名 と/格 いふ/ハ四.体.いふ もの/名 なく/ク.用.なし て/接助 あり/ラ変.用.あり な/!強意.未.ぬ ん/*適当・勧誘.終.む 。','子どもというものは、いないままで【いるのがよい】。',
+ [[['いるのがよい','いようと思う','いるだろう'],'「なむ（なん）」の形で、人にすすめる一般論を述べているので適当。']]],
+['u7','平家物語','','会話文','「 暗さ/名 は/係 暗し/ク.終.暗し 。 いかが/副 せ/サ変.未.す んずる/*適当・勧誘|意志.体.むず 。 」','「暗さは暗い。どう【したらよかろうか】。」',
+ [[['どうしたらよかろうか','どうしただろうか','どうするそうだ'],'「いかが」とともに、どうするのが適当かを相談している。']]],
+['u7','宇津保物語','','','など/副 かく/副 は/係 急ぎ/ガ四.用.急ぐ 給ふ/ハ四.体|終.給ふ 。 花/名 を/格 見/マ上一.用.見る て/接助 こそ/係 帰り/ラ四.用.帰る 給は/ハ四.未.給ふ め/*適当・勧誘.已.む 。','どうしてこんなにお急ぎになるのか。花を見てから【お帰りになるのがよい】。',
+ [[['お帰りになるのがよい','お帰りになるだろう','帰るつもりだ'],'相手（二人称）に向けて「こそ…め」と言っているので勧誘。「め」は「こそ」の結びで已然形。']]],
+['u7','枕草子・七','','（犬を）','二人/名 して/格 打た/タ四.未.打つ む/*仮定・婉曲.体.む に/格 は/係 侍り/ラ変.用.侍り な/!強意.未.ぬ む/!推量.終.む や/係|終助 。','（犬を）二人で【打ったとしたら】、生きているでしょうか。',
+ [[['二人で打ったとしたら','二人で打とう','二人で打つのがよい'],'「む＋には」の形は仮定（〜としたら）。']]],
+['u7','徒然草・一三七','','「心あり」＝情趣を解する','心/名 あら/ラ変.未.あり ん/*仮定・婉曲.体.む 友/名 もがな/終助 。','情趣が【わかるような】友がいてほしいなあ。',
+ [[['情趣がわかるような友','情趣がわかるだろう、友','情趣がわかろうとする友'],'「む＋体言（友）」なので婉曲。']]],
+['u8','枕草子・七','','','かかる/連体|動 目/名 見/マ上一.未.見る む/!推量.終.む と/格 は/係 思は/ハ四.未.思ふ ざり/!打消.用.ず けむ/*過去推量.終.けむ 。','こんな目に遭うだろうとは【思わなかっただろう】。',
+ [[['思わなかっただろう','今ごろ思っていないだろう','思わなかったとかいう'],'過去のある時の気持ちを推し量っている。文末で、疑問の語も下の体言もないので過去推量。']]],
+['u8','新古今集・巻一','水無瀬河＝みなせがは','「夕方の眺めは秋が一番だ」という考えを見直した歌','見わたせ/サ四.已.見わたす ば/接助 山もと/名 かすむ/マ四.体.かすむ 水無瀬河/名 ゆふべ/名 は/係 秋/名 と/格 なに/代|副 思ひ/ハ四.用.思ふ けむ/*過去の原因推量.体.けむ','見渡すと、山のふもとがかすみ水無瀬川が流れている。夕暮れは秋に限ると、【どうして思っていたのだろう】。',
+ [[['どうして思っていたのだろう','今ごろ思っているだろう','思ったとかいう'],'疑問の語「なに（どうして）」があり、過去の自分の考えの理由を問うているので原因推量。']]],
+['u8','万葉集・巻二','吾＝あ','「あしひきの」は「山」の枕詞','吾/代 を/格 待つ/タ四.終.待つ と/格 君/代|名 が/格 濡れ/ラ下二.用.濡る けむ/*過去の伝聞・婉曲.体.けむ あしひき/名 の/格 山/名 の/格 しづく/名 に/格 成ら/ラ四.未.成る まし/!実現不可能な希望|反実仮想.体.まし ものを/終助|接助','私を待つといってあなたが【濡れたという】、その山のしずくに、私がなれたらよかったのに。',
+ [[['あなたが濡れたという山のしずく','あなたが濡れただろうか、山のしずくに','どうしてあなたは濡れたのだろう'],'意味の上で体言「山のしづく」にかかる連体形。人から聞いた過去のことなので伝聞・婉曲。']]],
+['u8','伊勢物語・二三','夜半＝よは','「たつ」に「（波が）立つ」と「龍田山」をかける','風/名 吹け/カ四.已.吹く ば/接助 沖/名 つ/格 白波/名 たつた山/名 夜半/名 に/格 や/係 君/代|名 が/格 ひとり/名|副 越ゆ/ヤ下二.終.越ゆ らむ/*現在推量.体.らむ','風が吹くと沖の白波が立つ、その名も龍田山を、夜中に【今ごろあなたは一人で越えているのだろうか】。',
+ [[['今ごろ一人で越えているのだろうか','一人で越えたのだろうか','一人で越えるとかいう'],'目の前にいない夫の、今この時の様子を思いやっているので現在推量。']]],
+['u8','古今集・巻四','久方の＝ひさかたの（「月」などの枕詞）／桂＝かつら','','久方/名 の/格 月/名 の/格 桂/名 も/係 秋/名 は/係 なほ/副 もみぢすれ/サ変.已.もみぢす ば/接助 や/係 照りまさる/ラ四.終.照りまさる らむ/*現在の原因推量.体.らむ','月に生えている桂の木も、秋はやはり紅葉するから、（月が）【いっそう明るく照っているのだろうか】。',
+ [[['（〜から）いっそう照っているのだろうか','今ごろどこかで照っているだろう','いっそう照るとかいう'],'月が照っているのは目の前の事実。その理由を「もみぢすればや」と推量しているので原因推量。']]],
+['u8','枕草子・三九','','（鸚鵡は）','人/名 の/格 言ふ/ハ四.終.言ふ らむ/*伝聞・婉曲.体.らむ こと/名 を/格 まねぶ/バ四.終.まねぶ らむ/*伝聞・婉曲.終|体.らむ よ/間助|終助 。','（鸚鵡は）人の【言うような】ことを【まねするとかいうことだ】よ。',
+ [[['人の言うようなこと','人が今ごろ言っているだろう、こと','人がなぜ言うのだろう'],'すぐ下に体言「こと」があるので婉曲。'],[['まねするとかいうことだよ','今ごろまねしているだろうよ','なぜまねしているのだろうよ'],'筆者は実際に見たのではなく、人から聞いた話として書いているので伝聞。']]],
+['u9','土佐日記','','','潮/名 満ち/タ四.用.満つ ぬ/!完了.終.ぬ 。 風/名 も/係 吹き/カ四.用.吹く ぬ/!強意.終.ぬ べし/*推量.終.べし 。','潮が満ちた。風もきっと【吹くだろう】。',
+ [[['きっと吹くだろう','きっと吹こう','吹かなければならない'],'主語は「風」＝三人称なので推量。上の「ぬ」は強意。']]],
+['u9','徒然草・九二','得失＝とくしつ／一矢＝ひとや','','毎度/名|副 ただ/副 得失/名 なく/ク.用.なし 、 こ/代 の/格 一矢/名 に/格 定む/マ下二.終.定む べし/*意志.終.べし と/格 思へ/ハ四.命.思ふ 。','射るたびに、ただ当たり外れを考えず、この一本の矢で【決めよう】と思え。',
+ [[['この一本で決めよう','この一本で決めるだろう','この一本で決められる'],'「…と思へ」の「…」は自分の心の中の言葉。主語は一人称なので意志。']]],
+['u9','おくのほそ道','頽廃空虚＝たいはいくうきよ','','すでに/副 頽廃空虚/名 の/格 草むら/名 と/格 なる/ラ四.終.なる べき/*当然・義務.体.べし を/接助|格 、','もう少しで、くずれ落ちて何もない草むらに【なるはずのところ】を、',
+ [[['なるはずのところを','なろうと思うのを','なることができるのを'],'人称に関係なく「〜はずの」と訳せる連体形。当然。']]],
+['u9','徒然草・九三','','','人/名 死/名 を/格 憎ま/マ四.未.憎む ば/接助 、 生/名 を/格 愛す/サ変.終.愛す べし/*当然・義務|適当・勧誘.終.べし 。','人は死を嫌うのなら、生きていることを【大切にしなければならない】。',
+ [[['大切にしなければならない','大切にするだろう','大切にすることができる'],'人としてどうあるべきかを説いているので当然・義務。']]],
+['u9','大鏡','作文＝さくもん（漢詩を作ること）','','作文/名 の/格 に/格 ぞ/係 乗る/ラ四.終.乗る べかり/*適当・勧誘.用.べし ける/!詠嘆|過去.体.けり 。','漢詩の（船）に【乗るのがよかった】なあ。',
+ [[['乗るのがよかったなあ','乗ることができたなあ','乗るだろうなあ'],'どの船を選ぶのが適当だったかを振り返っている。下に「ける」が続くので「べかり」。']]],
+['u9','方丈記','','','羽/名 なけれ/ク.已.なし ば/接助 、 空/名 を/格 も/係 飛ぶ/バ四.終.飛ぶ べから/*可能.未.べし ず/!打消.終.ず 。','羽がないので、空を【飛ぶこともできない】。',
+ [[['飛ぶこともできない','飛ばないつもりだ','飛んではならない'],'「羽がないので」という理由から「〜できない」。打消を伴う可能。']]],
+['u9','平家物語','汝＝なんぢ／髻＝もとどり（束ねた髪）／主＝しゆう','','これ/代 は/係 汝/代 が/格 髻/名 と/格 思ふ/ハ四.終.思ふ べから/*当然・義務|適当・勧誘|命令.未.べし ず/!打消.用|終.ず 、 主/名 の/格 髻/名 と/格 思ふ/ハ四.終.思ふ べし/*命令|適当・勧誘|当然・義務.終.べし 。','これはおまえの髻だと【思ってはならない】、主人の髻だと【思え】。',
+ [[['思ってはならない','思わないだろう','思うことができない'],'「べからず」で「〜てはならない」と相手に禁止している。'],[['思え','思うだろう','思うつもりだ'],'相手（汝＝二人称）に強く言いつけているので命令。']]],
+['u10','伊勢物語・八二','','','世の中/名 に/格 たえて/副 桜/名 の/格 なかり/ク.用.なし せ/!過去.未.き ば/接助 春/名 の/格 心/名 は/係 のどけから/ク.未.のどけし まし/*反実仮想.終.まし','もしこの世にまったく桜がなかったとしたら、春の人の心は【のどかだっただろうに】。',
+ [[['のどかだっただろうに','のどかであろうか','のどかであるらしい'],'「〜せば…まし」の形。実際には桜があるので心が落ち着かない、という事実の反対を仮定している。']]],
+['u10','枕草子','','','これ/代 に/格 何/代 を/格 書か/カ四.未.書く まし/*ためらいの意志.体.まし 。','これに何を【書こうかしら】。',
+ [[['書こうかしら','書いただろうに','書いたらしい'],'疑問の語「何」があり、自分がどうするか迷っているので、ためらいの意志。']]],
+['u10','古今集・巻一','','「ほか」＝よそ','見る/マ上一.体.見る 人/名 も/係 なき/ク.体.なし 山里/名 の/格 桜花/名 ほか/名 の/格 散り/ラ四.用.散る な/!完了|強意.未.ぬ む/!仮定・婉曲|推量.体.む 後/名 ぞ/係 咲か/カ四.未.咲く まし/*実現不可能な希望.体.まし','見に来る人もない山里の桜の花よ、よその桜が散ってしまったあとに【咲いてくれたらよかったのに】。',
+ [[['咲いてくれたらよかったのに','咲くだろう','咲いているらしい'],'花は思いどおりには咲かない。かなわないことを願う希望。']]],
+['u10','万葉集・巻一','白妙＝しろたへ／天の香具山＝あまのかぐやま','','春/名 過ぎ/ガ上二.用.過ぐ て/接助 夏/名 来たる/ラ四.終.来たる らし/*推定.終.らし 白妙/名 の/格 衣/名 干し/サ四.用.干す たり/!存続.終.たり完 天/名 の/格 香具山/名','春が過ぎて夏が【来たらしい】。真っ白な衣が干してある、天の香具山に。',
+ [[['夏が来たらしい','夏が来たそうだ','夏が来てほしい'],'「白い衣が干してある」という目の前の事実が根拠。根拠のある推量＝推定。']]],
+['u10','源氏物語・若紫','簾＝すだれ','','簾/名 少し/副 上げ/ガ下二.用.上ぐ て/接助 、 花/名 奉る/ラ四.終.奉る めり/*推定.終.めり 。','簾を少し上げて、花を【お供えしているようだ】。',
+ [[['お供えしているようだ（見たところ）','お供えするそうだ（聞いた話）','お供えするつもりだ'],'光源氏が垣根の間から見た様子。目で見たことが根拠の推定。']]],
+['u10','徒然草・一三七','','「かたくななり」＝情趣を解しない','ことに/副 かたくななる/ナリ.体.かたくななり 人/名 ぞ/係 、 「 こ/代 の/格 枝/名 、 か/代 の/格 枝/名 散り/ラ四.用.散る に/!完了.用.ぬ けり/!詠嘆|過去.終.けり 。 今/名 は/係 見所/名 なし/ク.終.なし 。 」 など/副助 は/係 言ふ/ハ四.終.言ふ める/*婉曲.体.めり 。','特に情趣のわからない人が、「この枝もあの枝も散ってしまったなあ。今は見る価値がない。」などと【言うようだ】。',
+ [[['言うようだ','言ったそうだ','言うにちがいないだろう'],'筆者は言い切ってもよいことを、やわらかくぼかして述べているので婉曲。']]],
+['u11','土佐日記','','','男/名 も/係 す/サ変.終.す なる/*伝聞.体.なり伝 日記/名 と/格 いふ/ハ四.体.いふ もの/名 を/格 、 女/名 も/係 し/サ変.用.す て/接助 み/マ上一.未.みる む/!意志.終.む とて/格 する/サ変.体.す なり/*断定.終.なり断 。','男も【書くという】日記というものを、女である私も書いてみようと思って【書くのである】。',
+ [[['書くという日記','書くのである日記','書いているらしい音のする日記'],'終止形「す」についた「なり」なので伝聞・推定。世間の話として聞いているので伝聞。'],[['書くのである','書くそうだ','書くようだ'],'連体形「する」についた「なり」なので断定。一文の中に二種類の「なり」がある有名な例。']]],
+['u11','古今集・巻四','','「まつ虫」に「松虫」と「待つ」をかける','秋/名 の/格 野/名 に/格 人/名 まつ虫/名 の/格 声/名 す/サ変.終.す なり/*推定.終.なり伝 われ/代 か/係 と/格 行き/カ四.用.行く て/接助 いざ/感 とぶらは/ハ四.未.とぶらふ む/!意志.終.む','秋の野に、人を待つという松虫の声が【するようだ】。私を待っているのかと、行ってさあ尋ねてみよう。',
+ [[['声がするようだ','声がするのである','声がするという評判だ'],'終止形「す」につき、「声」が聞こえているので、音を根拠にした推定。']]],
+['u12','古今集・巻一','','','春/名 来/カ変.用.来 ぬ/!完了.終.ぬ と/格 人/名 は/係 言へ/ハ四.已.言ふ ども/接助 うぐひす/名 の/格 鳴か/カ四.未.鳴く ぬ/!打消.体.ず かぎり/名 は/係 あら/ラ変.未.あり じ/*打消推量.終.じ と/格 ぞ/係 思ふ/ハ四.体.思ふ','春が来たと人は言うけれど、うぐいすが鳴かないうちは（まだ春では）【ないだろう】と思う。',
+ [[['（春では）ないだろう','（春には）しないつもりだ','（春であっては）ならない'],'主語は「春」＝三人称なので打消推量。']]],
+['u12','徒然草・二一','','','月/名 ばかり/副助 おもしろき/ク.体.おもしろし もの/名 は/係 あら/ラ変.未.あり じ/*打消推量.終.じ 。','月ほど趣深いものは【ないだろう】。',
+ [[['ないだろう','ないつもりだ','あってはならない'],'主語は「もの」＝三人称なので打消推量。']]],
+['u12','伊勢物語・九','東の方＝あづまのかた','会話文（心の中の言葉）','「 京/名 に/格 は/係 あら/ラ変.未.あり じ/*打消意志.終.じ 。 東/名 の/格 方/名 に/格 住む/マ四.終.住む べき/!適当・勧誘|可能.体.べし 国/名 求め/マ下二.用.求む に/格 。 」 とて/格 行き/カ四.用.行く けり/!過去.終.けり 。','「都には【いるまい】。東国の方に、住むのにふさわしい国を探しに（行こう）。」と思って出かけた。',
+ [[['いるまい（いないつもりだ）','いないだろう','いるはずがない'],'主語は自分＝一人称で、決意を述べているので打消意志。']]],
+['u12','徒然草・一九','','「をさをさ〜打消」＝ほとんど〜ない','冬枯れ/名 の/格 景色/名 こそ/係 、 秋/名 に/格 は/係 をさをさ/副 劣る/ラ四.終.劣る まじけれ/*打消推量.已.まじ 。','冬枯れの景色は、秋にはほとんど【劣らないだろう】。',
+ [[['劣らないだろう','劣らないつもりだ','劣ることができそうもない'],'主語は「景色」＝三人称なので打消推量。「こそ」の結びで已然形。']]],
+['u12','竹取物語','仕うまつる＝つかうまつる','','なほ/副 仕うまつる/ラ四.終.仕うまつる まじき/*打消意志.体.まじ こと/名 を/格 参り/ラ四.用.参る て/接助 申さ/サ四.未.申す む/!意志.終.む 。','やはり宮仕えを【しないつもりである】ことを、参上して申し上げよう。',
+ [[['お仕えしないつもりであること','お仕えしないだろうこと','お仕えしてはならないこと'],'話し手側の決意を伝えようとしているので打消意志。']]],
+['u12','徒然草・一四六','御身＝おんみ','','傷害/名 の/格 おそれ/名 おはします/サ四.終.おはします まじき/*打消当然.体.まじ 御身/名 に/!断定.用.なり断 て/接助 、','人から傷つけられる心配が【おありになるはずのない】ご身分であって、',
+ [[['おありになるはずのないご身分','おありにならないつもりのご身分','おありになってはならないご身分'],'「身分からいって、そんなはずがない」という判断なので打消当然。']]],
+['u12','徒然草・一九〇','妻＝め／男＝をのこ','','妻/名 と/格 いふ/ハ四.体.いふ もの/名 こそ/係 、 男/名 の/格 持つ/タ四.終.持つ まじき/*不適当・禁止.体.まじ もの/名 なれ/!断定.已.なり断 。','妻というものは、男が【持たないほうがよい】ものである。',
+ [[['持たないほうがよいもの','持たないだろうもの','持てそうもないもの'],'男はどうするのがよいかという筆者の意見なので不適当。']]],
+['u12','竹取物語','心地＝ここち','','世/名 に/格 ある/ラ変.体.あり まじき/*不可能.体.まじ 心地/名 の/格 し/サ変.用.す けれ/!過去.已.けり ば/接助 、','この世に【生きていられそうもない】気持ちがしたので、',
+ [[['生きていられそうもない気持ち','生きていないつもりの気持ち','生きていてはならない気持ち'],'つらくて「生きることができないだろう」という気持ちなので不可能。ラ変「あり」には連体形につく。']]],
+['u13','徒然草・一三九','','','家/名 に/格 あり/ラ変.用.あり たき/*希望.体.たし 木/名 は/係 、 松/名 ・ 桜/名 。','家に【あってほしい】木は、松と桜。',
+ [[['あってほしい木','あった木','あるはずの木'],'連用形「あり」についた希望の「たし」。物が主語なので「〜てほしい」と訳すとよい。']]],
+['u13','更級日記','','「紫のゆかり」＝『源氏物語』の若紫の巻など','紫/名 の/格 ゆかり/名 を/格 見/マ上一.用.見る て/接助 、 続き/名 の/格 見/マ上一.未.見る まほしく/*希望.用.まほし おぼゆれ/ヤ下二.已.おぼゆ ど/接助 、','紫のゆかりの巻を見て、続きが【見たい】と思われるけれども、',
+ [[['見たいと思われるけれど','見たと思われるけれど','見るだろうと思われるけれど'],'未然形「見」についた希望の「まほし」。']]],
+['u14','竹取物語','','','おの/代 が/格 身/名 は/係 こ/代 の/格 国/名 の/格 人/名 に/*断定.用.なり断 も/係 あら/ラ変.未.あり ず/!打消.終.ず 。 月/名 の/格 都/名 の/格 人/名 なり/*断定.終.なり断 。','私の身はこの国の人【ではない】。月の都の人【である】。',
+ [[['この国の人ではない','この国の人にいない','この国の人になってしまわない'],'「に＋も＋あらず」の「に」。「〜である」と訳せるので断定の連用形。'],[['月の都の人である','月の都の人だそうだ','月の都の人にいる'],'体言「人」についた「なり」なので断定。']]],
+['u14','徒然草・二三五','','','心/名 と/格 いふ/ハ四.体.いふ もの/名 の/格 なき/ク.体.なし に/*断定.用.なり断 や/係 あら/ラ変.未.あり む/!推量.体.む 。','心というものがない【のであろうか】。',
+ [[['ないのであろうか','ないためにあるだろうか','ないのにあるだろうか'],'「に＋や＋あらむ」の「に」は断定の連用形。連体形「なき」についている。']]],
+['u14','古今集・巻九','春日＝かすが','','天の原/名 ふりさけ見れ/マ上一.已.ふりさけ見る ば/接助 春日/名 なる/*所在・存在.体.なり断 三笠/名 の/格 山/名 に/格 出で/ダ下二.用.出づ し/!過去.体.き 月/名 かも/終助','大空をはるかに見渡すと（月が出ている。あれは）、春日【にある】三笠の山に出た月なのだなあ。',
+ [[['春日にある三笠の山','春日である三笠の山','春日になる三笠の山'],'「春日」は地名。場所＋「なる」＋体言の形なので所在・存在。']]],
+['u14','平家物語','忠盛＝ただもり／備前＝びぜん／守＝かみ','','忠盛/名 、 備前/名 の/格 守/名 たり/*断定.用.たり断 し/!過去.体.き 時/名 、','忠盛が、備前の守【であった】時、',
+ [[['備前の守であった時','備前の守になっていた時','備前の守にいた時'],'体言「守」についた「たり」なので完了ではなく断定。']]],
+['u15','平家物語','','「おごる」＝思い上がる','おごれ/ラ四.已|命.おごる る/!存続.体.り 人/名 も/係 久しから/シク.未.久し ず/!打消.終.ず 。 ただ/副 春/名 の/格 夜/名 の/格 夢/名 の/格 ごとし/*比況.終.ごとし 。','思い上がっている人も長くは続かない。ただ春の夜の【夢のようだ】。',
+ [[['春の夜の夢のようだ','春の夜の夢などだ','春の夜の夢だそうだ'],'栄えのはかなさを、すぐ覚める春の夜の夢にたとえているので比況。']]],
+['u15','方丈記','管絃＝くわんげん／抄物＝せうもつ（抜き書き）','','和歌/名 、 管絃/名 、 往生要集/名 ごとき/*例示.体.ごとし の/格 抄物/名 を/格 入れ/ラ下二.用.入る たり/!存続|完了.終.たり完 。','和歌や音楽の本、『往生要集』【などの】抜き書きを入れてある。',
+ [[['『往生要集』などの抜き書き','まるで『往生要集』のように見える抜き書き','『往生要集』でない抜き書き'],'置いてある本の例を挙げているので例示。']]],
+['u16','万葉集・巻五','厭ふ＝いとふ','「か行く」＝あちらへ行く、「かく行く」＝こちらへ行く','か/副 行け/カ四.已.行く ば/接助 人/名 に/格 厭は/ハ四.未.厭ふ え/*受身.用.ゆ 　 かく/副 行け/カ四.已.行く ば/接助 人/名 に/格 憎ま/マ四.未.憎む え/*受身.用.ゆ','あちらへ行けば人に【嫌がられ】、こちらへ行けば人に【憎まれ】、',
+ [[['嫌がられ','嫌がることができ','自然と嫌がってしまい'],'「人に」が動作をする相手なので受身。'],[['憎まれ','憎むことができ','自然と憎んでしまい'],'「人に厭はえ」と対になっている受身。']]],
+['u16','万葉集・巻二〇','妹＝いも（妻・恋人）','','妹/名 が/格 恋しく/シク.用.恋し 忘ら/ラ四.未.忘る え/*可能.未.ゆ ぬ/!打消.体.ず かも/終助','妻が恋しくて【忘れられない】ことだなあ。',
+ [[['忘れられない（忘れることができない）','人から忘れられてしまう','お忘れにならない'],'下に打消「ぬ」があるので可能。']]],
+['u16','万葉集・巻八','寝＝い（名詞）・ぬ（動詞）','「な〜そ」＝〜しないでくれ','ほととぎす/名 いたく/副|形 な/副 鳴き/カ四.用.鳴く そ/終助 独り/名|副 居/ワ上一.用.居る て/接助 寝/名 の/格 寝/ナ下二.未.寝 らえ/*可能.未.らゆ ぬ/!打消.体.ず に/格 聞け/カ四.已.聞く ば/接助 苦し/シク.終.苦し も/終助','ほととぎすよ、ひどく鳴かないでくれ。独りでいて【眠れない】時に聞くと苦しいよ。',
+ [[['眠れない（眠ることができない）','眠られてしまう','お眠りにならない'],'「らゆ」は「寝」の未然形だけにつく。下に打消があるので可能。']]],
+['u16','万葉集・巻五','偲ふ＝しぬふ','（子どものことが）','栗/名 食め/マ四.已.食む ば/接助 まして/副 偲は/ハ四.未.偲ふ ゆ/*自発.終.ゆ','栗を食べると、いっそう（子どものことが）【自然と思い出される】。',
+ [[['自然と思い出される','人に思い出される','思い出すことができる'],'「偲ふ」は心の動きを表す動詞。ひとりでに思われるので自発。']]]
+];
+
+/* ---------- 訳し分けテスト（資料の練習問題より） ----------
+   [単元, 出典, 本文（[ ]＝問う助動詞）, id, 意味, 活用形, [正しい訳, ほか…], 根拠] */
+const TESTS=[
+['u1','竹取物語','内外なる人の心ども、物におそは[るる]やうにて、','る','受身','体',['襲われるようで','お襲いになるようで','襲うことができるようで'],'「物に」が動作をする相手なので受身。'],
+['u1','春の深山路','今宵より籠もるべき由仰せ[らるれ]ど、','らる','尊敬','已',['おっしゃるけれども','命じられるけれども（人に）','言うことができるけれども'],'敬語動詞「仰す」の下なので尊敬。'],
+['u1','枕草子・二七','待つ人などのある夜、雨の音、風の吹きゆるがすも、ふとおどろか[る]。','る','自発','終',['はっと心が動いてしまう','心を動かすことができる','お驚きになる'],'「おどろく」は心の動きを表す動詞。ひとりでにそうなるので自発。'],
+['u1','徒然草・一四二','子ゆゑにこそ、よろづのあはれは思ひ知ら[るれ]。','る','自発','已',['自然とわかってくるものだ','お知りになるものだ','人に知られてしまうものだ'],'「思ひ知る」は心の動き。「こそ」の結びで已然形。'],
+['u1','徒然草・五三','抜かんとするに、大方抜か[れ]ず。','る','可能','未',['まったく抜くことができない','まったくお抜きにならない','まったく人に抜かれない'],'下に打消「ず」があるので可能。'],
+['u1','平家物語','敵に押しへだて[られ]、','らる','受身','用',['敵に無理に隔てられ','敵を隔てることができ','敵をお隔てになり'],'「敵に」が動作をする相手なので受身。'],
+['u2','竹取物語','月の都の人まうで来ば、捕へ[させ]む。','さす','使役','未',['捕らえさせよう','お捕らえになるだろう','捕らえられるだろう'],'下に尊敬語がないので使役。'],
+['u2','宇治拾遺物語','などかうは泣か[せ]給ふぞ。','す','尊敬','用',['お泣きになるのか','泣かせなさるのか','泣かれてしまうのか'],'下に「給ふ」があり、泣かせる相手もいないので尊敬。'],
+['u2','徒然草・六〇','人に食は[する]ことなし。','す','使役','体',['食べさせることはない','召し上がることはない','食べられてしまうことはない'],'下に尊敬語がない。「人に」食べさせる、という相手もいる。'],
+['u2','方丈記','誰がためにか心を悩まし、何によりてか目を喜ば[しむる]。','しむ','使役','体',['目を喜ばせるのか','お喜びになるのか','喜ばれるのか'],'下に尊敬語がないので使役。「か」の結びで連体形。'],
+['u2','更級日記','あなかま、人に聞か[す]な。','す','使役','終',['人に聞かせるな','人がお聞きになるな','人に聞かれるな'],'下に尊敬語がないので使役。禁止の「な」は終止形につく。'],
+['u2','源氏物語・末摘花','このかたに心得たる人々に弾か[せ]給ふ。','す','使役','用',['人々にお弾かせになる','人々がお弾きになる','人々に弾かれなさる'],'「給ふ」があっても「人々に」と使役の相手がいるので使役。要注意の形。'],
+['u3','古今集・仮名序','目に見え[ぬ]鬼神をもあはれと思はせ、','ず','打消','体',['目に見えない鬼神','目に見えてしまった鬼神','目に見えるだろう鬼神'],'体言「鬼神」の前の「ぬ」＝打消の連体形。'],
+['u3','徒然草・一三七','都の中に多き人、死な[ざる]日はあるべからず。','ず','打消','体',['死なない日','死んでしまった日','死ぬだろう日'],'「ざる」は「ず」の連体形。体言「日」にかかる。'],
+['u3','土佐日記','風波やま[ね]ば、なほ同じ所にとまれり。','ず','打消','已',['やまないので','やんだので','やまないならば'],'未然形「やま」についた已然形「ね」＋「ば」で「〜ないので」。'],
+['u3','更級日記','知らぬ人の中にうち臥して、つゆまどろまれ[ず]。','ず','打消','終',['少しも眠れない','少し眠ってしまった','少しも眠るまい'],'「つゆ〜打消」で「少しも〜ない」。上の「れ」は可能。'],
+['u4','土佐日記','この家にて生まれ[し]女子の、もろともに帰らねば、','き','過去','体',['生まれた女の子','生まれている女の子','生まれるだろう女の子'],'連用形「生まれ」＋「し」＋体言＝過去の連体形。'],
+['u4','伊勢物語・八二','右の馬の頭なり[ける]人を、常にゐておはしましけり。','けり','過去','体',['右の馬の頭であった人','右の馬の頭だなあ、人よ','右の馬の頭であるだろう人'],'物語の地の文で、昔のことを述べているので過去。'],
+['u4','平家物語','おごれる心もたけきことも、皆とりどりにこそあり[しか]ども、','き','過去','已',['それぞれであったけれども','それぞれであるけれども','それぞれであるだろうが'],'「しか」は「き」の已然形。'],
+['u4','徒然草・五二','年寄るまで、石清水を拝まざり[けれ]ば、','けり','過去','已',['拝まなかったので','拝まないので','拝まないならば'],'「けれ」は「けり」の已然形。＋「ば」で「〜たので」。'],
+['u4','拾遺集・巻一二','逢ひ見ての後の心にくらぶれば昔は物を思はざり[けり]','けり','詠嘆','終',['物思いなどしていなかったのだなあ','物思いをしなかったそうだ','物思いをしないだろう'],'和歌で、今になって気づいた感動なので詠嘆。'],
+['u4','徒然草・一三七','さやうの人の祭見しさま、いとめづらかなり[き]。','き','過去','終',['ひどく珍妙であった','ひどく珍妙である','ひどく珍妙だろう'],'筆者が見た過去の出来事。'],
+['u5','千載集・巻三','ほととぎす鳴き[つる]方をながむればただ有明の月ぞ残れる','つ','完了','体',['鳴いた方角','きっと鳴く方角','鳴いたりする方角'],'鳴き終えたことを表す完了。体言「方」にかかる。'],
+['u5','伊勢物語・八二','よき所を求めゆくに、天の河といふ所に至り[ぬ]。','ぬ','完了','終',['着いた','着かない','きっと着くだろう'],'連用形「至り」につき、文が終わっているので完了。'],
+['u5','更級日記','清見が関の浪も高くなり[ぬ]べし。','ぬ','強意','終',['きっと高くなるだろう','高くなってしまった','高くならないだろう'],'「ぬべし」の形なので強意。'],
+['u5','方丈記','一夜のうちに塵灰となり[に]き。','ぬ','完了','用',['なってしまった','きっとなるだろう','ならなかった'],'「にき」の形なので完了。'],
+['u5','枕草子・一七七','暁にはとく下り[な]むと急がるる。','ぬ','強意','未',['きっと退出してしまおうと','もう退出したと','退出するまいと'],'「なむ」の形なので強意。'],
+['u5','徒然草・一八九','頼みたる方の事は違ひて、思ひ寄らぬ道ばかりはかなひ[ぬ]。','ぬ','完了','終',['かなってしまう','かなわない','きっとかなうだろう'],'連用形「かなひ」についている。前の「思ひ寄らぬ」は未然形につく打消で、別の語。'],
+['u6','伊勢物語・九','道知れ[る]人もなくて、惑ひ行きけり。','り','存続','体',['道を知っている人','道を知られる人','道を知ることができる人'],'四段の已然形「知れ」（e段）についた「り」。知っている状態が続くので存続。'],
+['u6','徒然草・三一','雪のおもしろう降り[たり]し朝、','たり完','存続|完了','用',['降っていた朝','降るだろう朝','降ったそうな朝'],'雪が積もった状態が続いているので存続。下に過去「し」が続く。'],
+['u6','枕草子・一四五','瓜にかき[たる]ちごの顔。','たり完','存続','体',['描いてある子どもの顔','描き終えた、子どもの顔だ','描くという子どもの顔'],'「〜てある」と訳せるので存続。'],
+['u6','土佐日記','中の庭には、梅の花咲け[り]。','り','存続','終',['咲いている','咲くことができる','咲くだろう'],'咲いた状態が続いているので存続。'],
+['u6','方丈記','今すでに五年を経[たり]。','たり完','完了','終',['五年がたってしまった','五年がたつだろう','五年がたっているところだ'],'「今すでに」とあり、五年が過ぎ終えたことを表す完了。'],
+['u6','竹取物語','ふさこ、承りてまかれ[り]。','り','完了','終',['退出した','退出することができる','退出している途中だ'],'一回の動作が終わったので完了。'],
+['u7','徒然草・一一〇','勝た[ん]とうつべからず。','む','意志','終',['勝とうとして','勝つだろうと','勝つのがよいと'],'自分が「勝とう」と思うこと。一人称なので意志。'],
+['u7','源氏物語・若紫','とくこそ試みさせたまは[め]。','む','適当・勧誘','已',['お試しになるのがよい','お試しになるだろう','試すつもりだ'],'相手に向けた「こそ…め」なので適当・勧誘。'],
+['u7','古今集・巻三','山郭公いつか来鳴か[む]','む','推量','体',['いつ来て鳴くのだろうか','いつ来て鳴こうか','いつ来て鳴いてください'],'主語は「郭公」＝三人称なので推量。「か」の結びで連体形。'],
+['u7','源氏物語・浮舟','人に抱かせ給は[む]はいと心苦しければ、','む','仮定・婉曲','体',['抱かせなさるとしたら','抱かせなさろう','抱かせなさるのがよい'],'「む＋は」の形なので仮定。'],
+['u7','竹取物語','月のいでたら[む]夜は、見おこせ給へ。','む','仮定・婉曲','体',['月が出ているような夜','月が出るつもりの夜','月が出るのがよい夜'],'「む＋体言（夜）」なので婉曲。'],
+['u7','沙石集','父の年老いたらむとき、また持ちて捨て[むずる]ためなり。','むず','意志','体',['捨てようとするためだ','捨てるだろうためだ','捨てるのがよいためだ'],'話し手自身がしようとすることなので意志。'],
+['u8','万葉集・巻三','憶良らは今は罷らむ子泣く[らむ]','らむ','現在推量','終',['今ごろ泣いているだろう','泣いたのだろう','なぜ泣いているのだろう'],'その場にいない家の子の、今の様子を思いやるので現在推量。'],
+['u8','徒然草・一八','これをいみじと思へばこそ、記しとどめて世にも伝へ[けめ]、','けむ','過去推量|過去の原因推量','已',['伝えたのだろう','今ごろ伝えているだろう','伝えたとかいう'],'昔の人がしたことを推し量っている。「こそ」の結びで已然形。'],
+['u8','源氏物語・須磨','行平の中納言の、関吹き越ゆると言ひ[けむ]浦波、','けむ','過去の伝聞・婉曲','体',['詠んだとかいう浦波','詠んだだろう、浦波よ','今詠んでいる浦波'],'すぐ下に体言「浦波」があるので伝聞・婉曲。'],
+['u8','枕草子・三五','ことごとしき名つきたる鳥の、選りてこれにのみゐる[らむ]、いみじう心ことなり。','らむ','伝聞・婉曲','体',['とまるとかいうのは','今ごろとまっているだろう','なぜとまるのだろう'],'唐土の鳥の話で、人から聞いたことなので伝聞。'],
+['u8','古今集・巻三','やどりせし花橘も枯れなくになど時鳥こゑたえぬ[らむ]','らむ','現在の原因推量','体',['どうして声が絶えてしまったのだろう','今ごろ声が絶えているだろう','声が絶えたとかいう'],'疑問の語「など（どうして）」があるので原因推量。'],
+['u8','源氏物語・桐壺','前の世にも御契りや深かり[けむ]、','けむ','過去推量','体',['深かったのだろうか','今ごろ深いのだろうか','深かったとかいう'],'前世という過去のことの推量。「や」の結びで連体形。'],
+['u9','土佐日記','深き志は、この海にも劣らざる[べし]。','べし','推量','終',['劣らないだろう','劣らないようにしよう','劣ることができない'],'主語は「志」＝三人称なので推量。'],
+['u9','徒然草・八九','ひとりありかん身は心す[べき]ことにこそ','べし','当然・義務','体',['用心しなければならないこと','用心するだろうこと','用心できること'],'「〜なければならない」と自分に言い聞かせているので当然・義務。'],
+['u9','伊勢物語・一二五','男、わづらひて、心地死ぬ[べく]おぼえければ、','べし','推量','用',['死にそうに','死ななければならないと','死ぬことができると'],'「死んでしまいそうだ」という見込みなので推量。'],
+['u9','平家物語','今日は日暮れぬ。勝負を決す[べから]ず。','べし','可能','未',['決めることができない','決めないだろう','決めたくない'],'日が暮れたという理由があって「〜できない」。打消を伴う可能。'],
+['u9','雨月物語','必ず救ひ参らす[べし]。','べし','意志','終',['お救い申し上げよう','お救い申し上げよ','お救いするはずだ（他人が）'],'主語は「私」＝一人称なので意志。'],
+['u9','枕草子・二三','必ず来[べき]人のもとに車をやりて待つに、','べし','当然・義務','体',['来るはずの人','来ようとする人','来ることができる人'],'「〜はずの」と訳せる連体形なので当然。'],
+['u9','御伽草子','いかにしても忍び入らせ給ふ[べし]。','べし','適当・勧誘|命令','終',['お忍び込みになるのがよい','忍び込もう','お忍び込みになれるだろう'],'相手（二人称）にすすめているので適当・勧誘。'],
+['u9','大鏡','影だに踏む[べく]もあらぬこそ口惜しけれ。','べし','可能','用',['影さえ踏むことができない','影さえ踏むつもりがない','影さえ踏まないだろう'],'下に打消「ぬ」があり、「〜できそうもない」と訳せるので可能。'],
+['u10','徒然草・六〇','もしあら[ましか]ば、この僧の顔に似てん。','まし','反実仮想','未',['もしあったとしたら','もしあったので','あろうかしら'],'「ましかば」の形。実際にはないものを仮定する反実仮想。'],
+['u10','徒然草・九八','しやせ[まし]、せずやあらましと思ふことは、','まし','ためらいの意志','体',['しようかしら','しただろうに','したらしい'],'「や」とともに、するかしないか迷っている。'],
+['u10','徒然草・二三五','鏡に色、形あらましかば、うつらざら[まし]。','まし','反実仮想','終',['映らないだろうに','映らないでおこうかしら','映らないらしい'],'「ましかば…まし」の形。事実は、鏡に色や形がないから物が映る。'],
+['u10','古今集・巻六','夕されば衣手寒しみ吉野の吉野の山にみ雪降る[らし]','らし','推定','終',['雪が降っているらしい','雪が降ったそうだ','雪が降ってほしい'],'「袖のあたりが寒い」という実感が根拠の推定。'],
+['u10','徒然草・一九','「もののあはれは秋こそまされ。」と、人ごとに言ふ[めれ]ど、','めり','婉曲|推定','已',['言うようだが','言うはずだが','言いたいが'],'言い切らずにやわらげる婉曲。「ど」の前なので已然形。'],
+['u10','古今集・巻二','吹く風にあつらへつくるものならばこの一本はよきよと言は[まし]','まし','反実仮想','終',['避けて吹けと言うだろうに','避けて吹けと言うらしい','避けて吹けと言うようだ'],'風に注文はできない。事実に反する仮定なので反実仮想。'],
+['u11','更級日記','また聞けば、侍従の大納言の御女なくなり給ひぬ[なり]。','なり伝','伝聞','終',['お亡くなりになったそうだ','お亡くなりになったのである','お亡くなりにならない'],'「また聞けば」とあるので、人から聞いた伝聞。完了「ぬ」の終止形につく。'],
+['u11','新古今集・巻五','み吉野の山の秋風さ夜ふけてふるさと寒く衣打つ[なり]','なり伝','推定','終',['衣を打つ音が聞こえるようだ','衣を打つのである','衣を打つという評判だ'],'夜に聞こえる音が根拠なので推定。'],
+['u11','更級日記','笛をいとをかしく吹きすまして過ぎぬ[なり]。','なり伝','推定','終',['通り過ぎて行ったようだ','通り過ぎたのである','通り過ぎないのである'],'笛の音が遠ざかるのを聞いて判断しているので推定。'],
+['u11','土佐日記','女もしてみむとてする[なり]。','なり断','断定','終',['するのである','するそうだ','するようだ'],'連体形「する」についているので断定。'],
+['u12','今昔物語集','（盗人は）女をばよも斬ら[じ]。','じ','打消推量','終',['まさか斬らないだろう','斬らないつもりだ','斬ってはならない'],'主語は盗人＝三人称。「よも〜じ」で「まさか〜ないだろう」。'],
+['u12','万葉集・巻四','来むとは待た[じ]来じと言ふものを','じ','打消意志','終',['待たないつもりだ（待つまい）','待たないだろう','待てそうもない'],'主語は自分＝一人称なので打消意志。'],
+['u12','徒然草・四九','つかの間も忘る[まじき]なり。','まじ','不適当・禁止','体',['忘れてはならないのである','忘れないだろうということである','忘れられそうもないのである'],'人の心得を説いているので禁止。断定「なり」に続くので連体形。'],
+['u12','徒然草・一二','さる人ある[まじけれ]ば、','まじ','打消当然|打消推量','已',['いるはずがないので','いないつもりなので','いてはならないので'],'「そんな人がいるはずはない」という判断なので打消当然。'],
+['u13','竹取物語','おのが行か[まほしき]所へ去ぬ。','まほし','希望','体',['行きたい所','行った所','行くはずの所'],'未然形「行か」についた「まほし」の連体形。'],
+['u13','徒然草・一六','常に聞き[たき]は、琵琶、和琴。','たし','希望','体',['聞きたいもの','聞いたもの','聞くはずのもの'],'連用形「聞き」についた「たし」の連体形。'],
+['u13','平家物語','悪所に落ちては死に[たから]ず。','たし','希望','未',['死にたくない','死なないだろう','死ななかった'],'下に打消「ず」が続くので未然形「たから」。'],
+['u13','平家物語','同じう死ぬるとも、敵に会うてこそ死に[たけれ]。','たし','希望','已',['死にたい','死んだ','死ぬはずだ'],'「こそ」の結びで已然形。'],
+['u14','おくのほそ道','月日は百代の過客[に]して、','なり断','断定','用',['永遠の旅人であって','永遠の旅人になって','永遠の旅人にいて'],'「体言＋にして」の「に」は断定の連用形。'],
+['u14','更級日記','をば[なる]人の田舎より上りたる所に、','なり断','断定','体',['おばである人','おばになる人','おばにいる人'],'「をば」は場所ではないので断定。'],
+['u14','伊勢物語・九','駿河[なる]宇津の山べのうつつにも夢にも人にあはぬなりけり','なり断','所在・存在','体',['駿河にある宇津の山','駿河である宇津の山','駿河になる宇津の山'],'「駿河」は国の名。場所＋「なる」＋体言なので所在・存在。'],
+['u14','平家物語','清盛公、いまだ安芸守[たり]し時、','たり断','断定','用',['安芸守であった時','安芸守になっていた時','安芸守にいた時'],'体言「安芸守」についているので断定。'],
+['u14','徒然草・二三六','御前[なる]獅子・狛犬、','なり断','所在・存在','体',['社殿の前にある獅子・狛犬','社殿の前である獅子・狛犬','社殿の前になる獅子・狛犬'],'「御前」は場所なので所在・存在。'],
+['u14','土佐日記','おぼろけの願によりて[に]やあらむ、','なり断','断定','用',['並々でない願のおかげであろうか','願のおかげで、いるだろうか','願によってしまっただろうか'],'「に＋や＋あらむ」の「に」は断定の連用形。'],
+['u15','万葉集・巻三','あをによし奈良の都は咲く花の薫ふが[ごとく]今盛りなり','ごとし','比況','用',['照り輝くように','照り輝くなど','照り輝くそうで'],'都の栄えを咲く花にたとえているので比況。'],
+['u15','おくのほそ道','松島は笑ふが[ごとく]、象潟は恨むがごとし。','ごとし','比況','用',['笑っているようで','笑うなどして','笑うはずで'],'景色を人の表情にたとえているので比況。'],
+['u15','大鏡','楊貴妃の[ごとき]は、あまり時めきすぎて悲しきことあり。','ごとし','例示|比況','体',['楊貴妃のような人は','楊貴妃だけは','楊貴妃でない人は'],'帝に愛されすぎた人の例として挙げている。']
+];
+
+/* ---------- まぎらわしい語の識別 ---------- */
+const SK={
+し:['サ変動詞「す」の連用形','過去「き」の連体形','強意の副助詞「し」'],
+ぬ:['打消「ず」の連体形','完了「ぬ」の終止形'],
+る:['完了・存続「り」の連体形','受身・尊敬・自発・可能「る」の終止形'],
+なり:['断定の助動詞','伝聞・推定の助動詞','四段動詞「なる」','形容動詞の一部'],
+たり:['断定の助動詞','完了・存続の助動詞','形容動詞の一部'],
+らむ:['現在推量の助動詞「らむ」','四段動詞の語尾＋「む」','助動詞「たり」の語尾＋「む」'],
+けれ:['過去「けり」の已然形','形容詞の已然形の一部'],
+希望:['希望の助動詞','一語の形容詞の一部']};
+const SHIKI=[
+['し','鬼のやうなるもの出で来て殺さんと[し]き。',0,'「〜しようとした」の「し」。下に過去の「き」がついている。','竹取物語'],
+['し','白玉か何ぞと人の問ひ[し]とき',1,'連用形「問ひ」につき、体言「とき」に続く。','伊勢物語・六'],
+['し','はるばるきぬる旅を[し]ぞ思ふ',2,'取り去っても文の意味が通る「し」。','伊勢物語・九'],
+['し','京より下り[し]時に、',1,'連用形「下り」＋「し」＋体言。','土佐日記'],
+['ぬ','思ひ寄ら[ぬ]道ばかりはかなひぬ。',0,'未然形「思ひ寄ら」につき、体言「道」に続く。','徒然草・一八九'],
+['ぬ','思ひ寄らぬ道ばかりはかなひ[ぬ]。',1,'連用形「かなひ」につき、文が終わっている。','徒然草・一八九'],
+['ぬ','京には見え[ぬ]鳥なれば、',0,'体言「鳥」に続く連体形。完了なら「ぬる」になるはず。','伊勢物語・九'],
+['ぬ','風吹き[ぬ]べし。',1,'「べし」は終止形につくので「ぬ」は終止形。強意の用法。','土佐日記'],
+['る','道知れ[る]人もなくて、',0,'e段の音「知れ」についている。','伊勢物語・九'],
+['る','ふとおどろか[る]。',1,'a段の音「おどろか」についている。','枕草子・二七'],
+['る','この女、悪しと思へ[る]けしきもなくて、',0,'e段の音「思へ」についている。「思っている様子」。','伊勢物語・二三'],
+['る','冬はいかなる所にも住ま[る]。',1,'a段の音「住ま」についている。','徒然草・五五'],
+['なり','女もしてみむとてする[なり]。',0,'連体形「する」についている。','土佐日記'],
+['なり','人まつ虫の声す[なり]',1,'終止形「す」につき、音を根拠にしている。','古今集・巻四'],
+['なり','大人に[なり]にければ、',2,'「〜になる」と訳せる動詞の連用形。','伊勢物語・二三'],
+['なり','村雲隠れのほど、またなくあはれ[なり]。',3,'「あはれなり」で一語の形容動詞。様子を表す。','徒然草・一三七'],
+['たり','安芸守[たり]し時、',0,'体言「安芸守」についている。','平家物語'],
+['たり','かきつばたいとおもしろく咲き[たり]。',1,'連用形「咲き」についている。','伊勢物語・九'],
+['たり','松吹く風索々[たり]。',2,'「索々たり」で一語の形容動詞（タリ活用）。','平家物語'],
+['らむ','憶良らは今は罷らむ子泣く[らむ]',0,'終止形「泣く」についている。','万葉集・巻三'],
+['らむ','去り難く、心にかか[らむ]事の本意を遂げずして、',1,'「かから（かかるの未然形）＋む」。','徒然草・五九'],
+['らむ','父の年老いた[らむ]とき、',2,'「たら（たりの未然形）＋む」。','沙石集'],
+['けれ','「旅の心をよめ。」と言ひ[けれ]ば、よめる。',0,'連用形「言ひ」についている。','伊勢物語・九'],
+['けれ','いとをさな[けれ]ば、籠に入れて養ふ。',1,'「をさなし」の已然形「をさなけれ」。','竹取物語'],
+['けれ','かひなく立たむ名こそ惜し[けれ]',1,'「惜し」の已然形「惜しけれ」。','千載集・雑上'],
+['希望','家にあり[たき]木は、松・桜。',0,'連用形「あり」についている。','徒然草・一三九'],
+['希望','色濃く咲きたる、いとめで[たし]。',1,'「めでたし（すばらしい）」で一語の形容詞。','枕草子・三五'],
+['希望','やすらかに世を過ぐす有様、いとあら[まほし]。',1,'「あらまほし（理想的だ）」で一語の形容詞。','徒然草・一二四']];
+
+/* ---------- 見分け方（Lv2） ----------
+   o＝選択肢の基本セット、r＝[手がかり, 判断, 例・理由, （特別な選択肢）] */
+const RULES={
+u1:{o:['受身','尊敬','自発','可能'],r:[
+['「〜に」で、動作をする相手が示されている','受身','風に吹かれて（風に吹かれて）'],
+['すぐ下に打消の語がある','可能','寝もねられず（眠ることもできない）'],
+['「思ふ・思ひ出づ」など、心の動きを表す動詞についている','自発','ふるさと思ひ出でらる（自然と思い出される）'],
+['主語が身分の高い人である','尊敬','かの大納言、いづれの船にか乗らるべき（お乗りになる）'],
+['「仰す」など、敬語の動詞についている','尊敬','仰せらる（おっしゃる）'],
+['「れ給ふ」「られ給ふ」の形の「れ・られ」','受身か自発','「給ふ」だけで尊敬を表すので、「れ・られ」は尊敬にならない',['受身か自発','尊敬','命令']]]},
+u2:{o:['使役','尊敬'],r:[
+['すぐ下に尊敬語がない','使役','嫗にあづけて養はす（育てさせる）'],
+['すぐ下に「給ふ」があり、動作をさせる相手はいない','尊敬','松原へ入らせ給へ（お入りください）'],
+['すぐ下に「給ふ」があるが、「人々に」のように動作をさせる相手がいる','使役','人々に弾かせ給ふ（人々にお弾かせになる）'],
+['「せ給ふ・させ給ふ・しめ給ふ」の形で、主語が特に身分の高い人である','尊敬','入道殿の…逍遥せさせ給ひしに（なさった）']]},
+u3:{o:['打消「ず」','完了「ぬ」'],r:[
+['未然形についている「ぬ」','打消「ず」','見知らぬ人（見知らない人）'],
+['連用形についている「ぬ」','完了「ぬ」','田となりぬ（田になってしまう）'],
+['すぐ下に体言がある「ぬ」','打消「ず」','見えぬ鳥。完了の連体形なら「見えぬる鳥」になる'],
+['すぐ下に「べし」がある「ぬ」','完了「ぬ」','風吹きぬべし。「べし」は終止形につくので「ぬ」は終止形'],
+['未然形について、すぐ下に「ば・ど」がある「ね」','打消「ず」','風波やまねば（やまないので）']]},
+u4:{o:['過去','詠嘆'],r:[
+['物語の地の文で、昔の出来事を語っている「けり」','過去','竹取の翁といふものありけり（いたそうだ）'],
+['和歌の中にある「けり」','詠嘆','旅にまさりて苦しかりけり（つらいことだなあ）'],
+['会話の中で、今はじめて気づいたことを述べている「けり」','詠嘆','いとうつくしう生ひなりにけり（成長したことだなあ）'],
+['自分が直接経験した過去を述べるときに使う語','き','みな人、子どもなかりき（いなかった）',['き','けり']],
+['人から伝え聞いた過去を述べるときに使う語','けり','今は昔、…ありけり（いたそうだ）',['き','けり']],
+['連用形についていて、すぐ下に体言がある「し」','過去「き」の連体形','京より下りし時（下った時）',['過去「き」の連体形','サ変「す」の連用形','強意の副助詞']]]},
+u5:{o:['完了','強意','並列'],r:[
+['すぐ下に「べし」がある（つべし・ぬべし）','強意','風吹きぬべし（きっと吹くだろう）'],
+['すぐ下に「む」がある（てむ・なむ）','強意','怠らず成じてむ（きっと成しとげよう）'],
+['すぐ下に「き・けり」がある（にき・にけり など）','完了','ほとびにけり（ふやけてしまった）'],
+['「〜つ〜つ」「〜ぬ〜ぬ」と同じ形が並んでいる','並列','うきぬしづみぬ（浮いたり沈んだり）'],
+['推量の語を伴わず、終わった動作を述べて文を言い切っている','完了','かぐや姫とつけつ（名づけた）']]},
+u6:{o:['完了','存続'],r:[
+['「〜ている・〜てある」と訳せて、状態が続いている','存続','かきつばたいとおもしろく咲きたり（咲いている）'],
+['一回の動作が終わり、状態が続いているとはいえない','完了','くらもちの皇子おはしたり（いらっしゃった）'],
+['e段の音についている「る」','完了・存続「り」','道知れる人（道を知っている人）',['完了・存続「り」','受身・可能などの「る」']],
+['a段の音についている「る」','受身・可能などの「る」','所にも住まる（住むことができる）',['完了・存続「り」','受身・可能などの「る」']],
+['連用形についている「たり」','完了・存続','咲きたり（咲いている）',['完了・存続','断定']],
+['体言についている「たり」','断定','備前の守たりし時（備前の守であった時）',['完了・存続','断定']]]},
+u7:{o:['推量','意志','適当・勧誘','仮定・婉曲'],r:[
+['文末にあって、主語が一人称（私）である','意志','ここにさぶらはむ（お仕えしよう）'],
+['文末にあって、主語が二人称（あなた）である','適当・勧誘','花を見てこそ帰り給はめ（お帰りになるのがよい）'],
+['文末にあって、主語が三人称（それ以外）である','推量','香炉峰の雪いかならむ（どうだろう）'],
+['文中にあって、すぐ下に体言がある','仮定・婉曲','心あらん友（情趣がわかるような友）＝婉曲'],
+['文中にあって、すぐ下に「は・に・には」がある','仮定・婉曲','二人して打たむには（打ったとしたら）＝仮定'],
+['「こそ〜め」の形で、相手に向けて言っている','適当・勧誘','とくこそ試みさせたまはめ（お試しになるのがよい）']]},
+u8:{o:['推量','原因推量','伝聞・婉曲'],r:[
+['「など・なに」など、理由を問う疑問の語がある','原因推量','など時鳥こゑたえぬらむ（どうして声が絶えてしまったのだろう）'],
+['「〜ばや」のように、理由を述べる部分がある','原因推量','もみぢすればや照りまさるらむ（紅葉するから照るのだろうか）'],
+['すぐ下に体言がある','伝聞・婉曲','人の言ふらむこと（人の言うようなこと）'],
+['文末にあって、目の前にない事柄を思いやっている','推量','子泣くらむ（今ごろ泣いているだろう）'],
+['過去のことを推し量る語','けむ','思はざりけむ（思わなかっただろう）',['けむ','らむ']],
+['今、別の場所で起きていることを推し量る語','らむ','ひとり越ゆらむ（今ごろ越えているだろう）',['けむ','らむ']]]},
+u9:{o:['推量','意志','当然・義務','適当・勧誘','可能','命令'],r:[
+['文末にあって、主語が一人称（私）である','意志','この一矢に定むべし（決めよう）'],
+['主語が三人称で、「きっと〜だろう」と訳せる','推量','風も吹きぬべし（きっと吹くだろう）'],
+['「〜はずの」と訳せる（連体形に多い）','当然・義務','必ず来べき人（来るはずの人）'],
+['「〜なければならない」と訳せる','当然・義務','生を愛すべし（大切にしなければならない）'],
+['下に打消があり、「〜できない」と訳せる','可能','空をも飛ぶべからず（飛ぶこともできない）'],
+['主語が二人称（あなた）で、相手にすすめている','適当・勧誘','忍び入らせ給ふべし（お忍び込みになるのがよい）'],
+['主語が二人称（あなた）で、相手に強く言いつけている','命令','主の髻と思ふべし（思え）']]},
+u10:{o:['反実仮想','ためらいの意志','推定','婉曲'],r:[
+['「〜せば…まし」「〜ましかば…まし」の形である','反実仮想','桜のなかりせば…のどけからまし（のどかだっただろうに）'],
+['「何・いかに・や」など疑問の語とともに使われた「まし」','ためらいの意志','これに何を書かまし（書こうかしら）'],
+['根拠になる事実が近くに書かれている「らし」','推定','夏来たるらし。根拠は「白妙の衣干したり」'],
+['目で見たことを根拠にしている「めり」','推定','花奉るめり（お供えしているようだ）'],
+['言い切れることを、やわらげて述べている「めり」','婉曲','…など言ふめる（言うようだ）']]},
+u11:{o:['伝聞','推定','断定'],r:[
+['体言についている「なり」','断定','月の都の人なり（人である）'],
+['連体形についている「なり」（ラ変型の語を除く）','断定','してみむとてするなり（するのである）'],
+['終止形についている「なり」','伝聞か推定','男もすなる日記（書くという日記）',['伝聞か推定','断定']],
+['「声・音」など、耳に入ってくるものを根拠にしている','推定','松虫の声すなり（声がするようだ）'],
+['人から聞いた話や、世間の話を伝えている','伝聞','また聞けば、…なくなり給ひぬなり（お亡くなりになったそうだ）']]},
+u12:{o:['打消推量','打消意志','打消当然','不適当・禁止','不可能'],r:[
+['主語が一人称（私）で、「〜ないつもりだ」と訳せる','打消意志','京にはあらじ（いるまい）'],
+['主語が三人称で、「〜ないだろう」と訳せる','打消推量','月ばかりおもしろきものはあらじ（ないだろう）'],
+['「〜はずがない」と訳せる「まじ」','打消当然','おそれおはしますまじき御身（おありになるはずのないご身分）'],
+['「〜てはならない」「〜ないほうがよい」と訳せる「まじ」','不適当・禁止','つかの間も忘るまじきなり（忘れてはならない）'],
+['「〜できそうもない」と訳せる「まじ」','不可能','世にあるまじき心地（生きていられそうもない気持ち）'],
+['「む」を打ち消した意味をもつ助動詞','じ','「む」＝推量・意志 → 「じ」＝打消推量・打消意志',['じ','まじ','ず']],
+['「べし」を打ち消した意味をもつ助動詞','まじ','「べし」の意味の多さが、そのまま「まじ」の意味の多さになる',['じ','まじ','ず']]]},
+u13:{o:['希望の助動詞','形容詞の一部'],r:[
+['連用形について「〜たい」と訳せる「たし」','希望の助動詞','聞きたき（聞きたいもの）'],
+['「すばらしい」と訳せる「めでたし」の「たし」','形容詞の一部','いとめでたし。「めでたし」で一語'],
+['未然形について「〜たい」と訳せる「まほし」','希望の助動詞','見まほしく（見たい）'],
+['「理想的だ」と訳せる「あらまほし」の「まほし」','形容詞の一部','いとあらまほし。「あらまほし」で一語'],
+['人ではなく物が主語のときの、希望の訳し方','〜てほしい','家にありたき木（家にあってほしい木）',['〜てほしい','〜たがる','〜たはずだ']]]},
+u14:{o:['断定','所在・存在'],r:[
+['場所を表す語について、下に体言が続く「なる」','所在・存在','春日なる三笠の山（春日にある三笠の山）'],
+['場所ではない体言についている「なり」','断定','月の都の人なり（人である）'],
+['「に＋や＋あらむ」「に＋も＋あらず」の「に」','断定「なり」の連用形','人にもあらず（人ではない）',['断定「なり」の連用形','場所を示す格助詞','完了「ぬ」の連用形']],
+['体言についている「たり」','断定','備前の守たりし時（備前の守であった時）',['断定','完了・存続']],
+['連用形についている「たり」','完了・存続','咲きたり（咲いている）',['断定','完了・存続']]]},
+u15:{o:['比況','例示'],r:[
+['「まるで〜のようだ」と、別のものにたとえている','比況','春の夜の夢のごとし（夢のようだ）'],
+['「たとえば〜など」と、例を挙げている','例示','往生要集ごときの抄物（『往生要集』などの抜き書き）'],
+['景色を、人の表情にたとえている「ごとし」','比況','松島は笑ふがごとく（笑っているようで）']]},
+u16:{o:['受身','可能','自発'],r:[
+['「人に」のように、動作をする相手が示されている','受身','人に厭はえ（人に嫌がられ）'],
+['すぐ下に打消の語がある','可能','忘らえぬかも（忘れられないことだなあ）'],
+['心の動きを表す動詞についている','自発','まして偲はゆ（自然と思い出される）'],
+['動詞「寝（ぬ）」の未然形だけにつく語','らゆ','寝の寝らえぬに（眠れない時に）',['ゆ','らゆ']]]}};
+/* ---------- 品詞分解データの読み取り ---------- */
+const JDM=Object.fromEntries(JD.map(c=>[c[0],c]));
+const FORMS=[['未然形','ず・む'],['連用形','けり・て'],['終止形','言い切り'],['連体形','とき・こと'],['已然形','ども'],['命令形','命令']];
+const FK=['未','用','終','体','已','命'];
+const FS=Object.fromEntries(FK.map((k,i)=>[k,FORMS[i][0]]));
+const PM={名:'名詞',代:'代名詞',副:'副詞',連体:'連体詞',接:'接続詞',感:'感動詞',動:'動詞',形:'形容詞',形動:'形容動詞'};
+const JM={格:'格助詞',係:'係助詞',接助:'接続助詞',副助:'副助詞',終助:'終助詞',間助:'間投助詞'};
+const ROWK={ア:'あいうえお',カ:'かきくけこ',ガ:'がぎぐげご',サ:'さしすせそ',ザ:'ざじずぜぞ',タ:'たちつてと',ダ:'だぢづでど',ナ:'なにぬねの',ハ:'はひふへほ',バ:'ばびぶべぼ',マ:'まみむめも',ヤ:'やいゆえよ',ラ:'らりるれろ',ワ:'わゐうゑを'};
+const PUNC='、。「」・　';
+const NEXT={動:['ず・む','けり・て','言い切る','とき','ども','命令'],形:['ず','なる・けり','言い切る','とき・べし','ども','命令'],形動:['ず・む','けり・して','言い切る','とき','ども','命令']};
+const jlabel=id=>{const c=JDM[id];if(!c)return id;const dup=JD.filter(x=>x[1]===c[1]).length>1;return c[1]+(dup?'（'+c[3].replace('|','')+'）':'')};
+/* 「（ず）・ざら」→ ['ず','ざら'] */
+const variants=s=>s==='○'?[]:s.split('・').map(v=>v.replace(/[（）]/g,''));
+function conj(t){const b=t.base;let r;
+  if(t.c==='動'){let row=t.row[0];if(t.kind==='サ変'&&/ず$/.test(b))row='ザ';const k=ROWK[row],[a,i,u,e]=k;
+    const E={'四段':[a,i,u,u,e,e],'上二段':[i,i,u,u+'る',u+'れ',i+'よ'],'下二段':[e,e,u,u+'る',u+'れ',e+'よ'],'上一段':[i,i,i+'る',i+'る',i+'れ',i+'よ'],
+      'カ変':['こ','き','く','くる','くれ','こ|こよ'],'サ変':[e,i,u,u+'る',u+'れ',e+'よ'],'ナ変':['な','に','ぬ','ぬる','ぬれ','ね'],'ラ変':['ら','り','り','る','れ','れ']}[t.kind];
+    r={stem:(t.kind==='上一段'?b.slice(0,-2):b.slice(0,-1))||'○',ends:E,next:NEXT.動,kind:t.kind.endsWith('変')?t.kind+'活用':t.row+t.kind+'活用'}}
+  else if(t.c==='形'){const s=t.kind==='シク活用';r={stem:b.slice(0,-1),next:NEXT.形,kind:t.kind,
+    ends:s?['（しく）|しから','しく|しかり','し','しき|しかる','しけれ','しかれ'].map(v=>/じ$/.test(b)?v.replace(/し/g,'じ'):v):['（く）|から','く|かり','し','き|かる','けれ','かれ']}}
+  else r={stem:b.slice(0,-2),next:NEXT.形動,kind:t.kind,ends:['なら','なり|に','なり','なる','なれ','（なれ）']};
+  r.base=b;return r}
+const parse=s=>s.split(' ').map(x=>{
+  if(!x.includes('/'))return{w:x,p:1};
+  const [w,code]=x.split('/'),t={w};
+  if(/^[!*]/.test(code)){const f=code.slice(1).split('.');t.c='助動';t.goal=code[0]==='*';t.means=f[0].split('|');t.forms=f[1].split('|').map(k=>FS[k]);t.col=f[2];
+    t.pos=['助動詞'];t.short=t.means[0]+'・'+f[1][0];
+    t.desc=`助動詞「${JDM[t.col][1].replace(/（.*/,'')}」（${t.means[0]}・${t.forms[0]}）`;return t}
+  const f=code.split('.'),h=f[0].split('|');
+  if(JM[h[0]]){t.c='助';t.pos=['助詞'];t.kinds=h.map(k=>JM[k]);t.short={格:'格助',係:'係助'}[h[0]]||h[0];t.desc=t.kinds[0]+(t.kinds[1]?`（${t.kinds.slice(1).join('・')}とする説もある）`:'');return t}
+  if(PM[h[0]]&&f.length===1){t.c=h[0];t.pos=h.map(k=>PM[k]);t.short={名:'',代:'代名',副:'副',連体:'連体',接:'接続',感:'感動'}[h[0]];t.desc=t.pos[0];return t}
+  t.base=f[2]||w;t.forms=f[1].split('|').map(k=>FS[k]);
+  const m=h[0].match(/^(.)(四|上二|下二|上一|変)$/);
+  if(m){t.c='動';t.pos=['動詞'];t.row=m[1]+'行';t.kind=m[2]==='変'?m[1]+'変':m[2]+'段';t.short=h[0]+'・'+f[1][0]}
+  else if(h[0]==='ナリ'){t.c='形動';t.pos=['形容動詞'];t.kind='ナリ活用';t.short='ナリ・'+f[1][0]}
+  else{t.c='形';t.pos=['形容詞'];t.kind=h[0]+'活用';t.short=h[0]+'・'+f[1][0]}
+  h.slice(1).forEach(k=>t.pos.push(PM[k]));
+  t.desc=`${t.pos[0]}（${t.c==='動'&&!t.kind.endsWith('変')?t.row:''}${t.c==='動'?t.kind+'活用':t.kind}・${t.forms[0]}）`;return t});
+const cnt0={};
+const EX=SRC.map(r=>{const n=cnt0[r[0]]=(cnt0[r[0]]||0)+1,tk=parse(r[4]),g=[];tk.forEach((t,j)=>{if(t.goal)g.push(j)});
+  return{id:r[0]+'-'+n,u:r[0],n,src:r[1],yomi:r[2],note:r[3],tk,tr:r[5],goals:g.map((j,k)=>({j,opts:(r[6][k]||[])[0],why:(r[6][k]||[])[1]})),text:tk.map(t=>t.w).join('')}});
+/* 共テ直前版：語の意味は示さない。主語などの補いと、漢字の読みだけを残す */
+EX.forEach(x=>{x.note=/^（|^会話文/.test(x.note)?x.note:'';x.yomi=x.yomi.split('／').filter(y=>!y.startsWith('つごもり')).map(y=>y.replace(/（.*$/,'')).join('／')});
+/* ---------- 小道具 ---------- */
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* 選択肢の並びは、同じ問題なら描き直しても変わらない */
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0};
+const mix=(a,k)=>a.slice().sort((x,y)=>hash(k+x)-hash(k+y));
+const uniq=a=>[...new Set(a)];
+const EXM=Object.fromEntries(EX.map(x=>[x.id,x])),UM=Object.fromEntries(UNITS.map(u=>[u.id,u]));
+const exOf=u=>EX.filter(x=>x.u===u);
+const learn=u=>u.learn||u.ids;
+const bn=id=>JDM[id][1].replace(/（.*/,'');
+const gaps=x=>{const o=[];let k=0;x.tk.forEach((t,j)=>{const n=x.tk[j+1],L=[...t.w].length;k+=L;if(!t.p&&n&&!n.p)o.push(k-1)});return o};
+
+/* 1問ずつの訳し分け（例文の目標語＋練習問題） */
+const ITEMS={};
+EX.forEach(x=>x.goals.forEach((g,k)=>{const t=x.tk[g.j];ITEMS[`e:${x.id}:${k}`]={u:x.u,src:x.src,note:x.note,html:x.tk.map((y,j)=>j===g.j?`<mark>${y.w}</mark>`:y.w).join(''),w:t.w,col:t.col,means:t.means,forms:t.forms,opts:g.opts,why:g.why}}));
+TESTS.forEach(t=>{const w=t[2].match(/\[(.+?)\]/)[1];ITEMS[`t:${t[0]}:${hash(t[2]).toString(36)}`]={u:t[0],src:t[1],note:'',html:t[2].replace('[','<mark>').replace(']','</mark>'),w,col:t[3],means:t[4].split('|'),forms:[FS[t[5]]],opts:t[6],why:t[7]}});
+const itemsOf=(u,k)=>Object.keys(ITEMS).filter(i=>ITEMS[i].u===u&&i[0]===k);
+
+/* ---------- 保存 ---------- */
+const KEY='jodoshi-kyote-v1';
+let P={sent:{},test:{},all:{},weak:{},profile:{name:''},at:0};
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l&&l.sent)P=Object.assign(P,l)}catch(e){}
+let ref=null,wT=0,busy=false,again=false;
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+function save(){P.at=Date.now();local();if(ref){clearTimeout(wT);wT=setTimeout(flush,900)}}
+async function flush(){if(!ref)return;if(busy){again=true;return}busy=true;
+  try{await ref.set(JSON.parse(JSON.stringify(P)))}catch(e){if(e&&['invalid_argument','revoked','not_granted'].includes(e.code)){ref=null;if(V.v==='home')render()}}
+  busy=false;if(again){again=false;flush()}}
+function merge(r){if(!r||!r.sent)return;
+  for(const k of['sent','test','all','weak'])for(const i in r[k]||{}){const a=P[k][i],b=r[k][i];if(!a||(b.at||0)>(a.at||0))P[k][i]=b}
+  if((r.at||0)>(P.at||0)){P.profile=r.profile||P.profile}}
+(async()=>{if(!window.claude||typeof window.claude.use!=='function')return;
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;const r=db.doc('data/users/'+id+'/'+KEY),s=await r.get();
+  if(s.metadata&&s.metadata.fromCache&&!s.exists)return;
+  if(s.exists)merge(JSON.parse(JSON.stringify(s.data())));ref=r;local();if(V.v==='home')render()})().catch(()=>{});
+const weak=(k,ok)=>{const n=(P.weak[k]&&P.weak[k].n)||0;if(ok&&!n)return;P.weak[k]={n:ok?n-1:2,at:Date.now()}};
+const weakList=()=>Object.keys(P.weak).filter(k=>P.weak[k].n>0&&ITEMS[k]);
+const dx=x=>!!(P.sent[x]&&P.sent[x].done),nx=u=>exOf(u).filter(x=>dx(x.id)).length,d2=u=>nx(u)===exOf(u).length,d3=u=>!!(P.test[u]&&P.test[u].best>=80);
+
+/* ---------- 画面の切り替え ---------- */
+let V={v:'home'},G=null;
+function go(v,o){FX0=null;V=Object.assign({v},o);G=null;render();window.scrollTo(0,0)}
+function render(){({home,table,unit,lv1,sent,quiz,shiki}[V.v]||home)();fit()}
+/* 形の長い語（まほし・まじ など）は、表が高さに収まるまで字を小さくする */
+function fit(){document.querySelectorAll('.vk:not(.rt)').forEach(t=>{const v=t.closest('.vc');for(const z of[17,15,13.5]){if(t.scrollHeight<=v.clientHeight&&t.offsetHeight<=v.clientHeight)break;t.style.setProperty('--z',z+'px');t.classList.add('sq')}})}
+const bar=(back,label,t,x='')=>`<div class="bar"><button class="sub" data-a="go" data-v="${back}" ${V.u?`data-u="${V.u}"`:''}>← ${label}</button><span class="t">${t}</span>${x}</div>`;
+const steps=(a,k)=>`<ol class="steps">${a.map((s,i)=>`<li class="${i<k?'did':i===k?'now':''}">${i<k?'✓ ':''}${s}</li>`).join('')}</ol>`;
+
+/* ---------- トップ ---------- */
+function home(){
+  const ne=EX.filter(x=>dx(x.id)).length,wk=weakList().length,A=P.all;
+  
+  app.innerHTML=`<div class="hero"><div><h1><span class="nb">スパルタカス古典</span><br><span class="nb sbt">〜助動詞編〜</span></h1>
+  <div class="row" style="margin-top:16px"><button class="sub" data-a="go" data-v="table">助動詞一覧表を見る</button></div></div>
+  <div class="sheet four" aria-label="る・らるの四つの訳し分け">
+  <div><span class="o">風に吹か<b>れ</b>て</span><span class="y"><b>受身</b>　風に吹かれて</span></div>
+  <div><span class="o">船にか乗ら<b>る</b>べき</span><span class="y"><b>尊敬</b>　お乗りになる</span></div>
+  <div><span class="o">思ひ出で<b>らる</b></span><span class="y"><b>自発</b>　自然と思い出される</span></div>
+  <div><span class="o">寝もね<b>られ</b>ず</span><span class="y"><b>可能</b>　眠ることができない</span></div></div></div>
+  <h2>助動詞の種類ごとに解く</h2>
+  <p class="mut">苦手な種類を選んで始めよう。Lv1で典型例文を「区切る → 品詞分解 → 訳し分け → 現代語訳」の順に訳し、Lv2で別の文を訳し分けます。どの単元のどちらからでも始められます。例文は ${ne} / ${EX.length} 文まで完了。</p>
+  <div class="units">${UNITS.map(u=>`<button class="un" data-a="go" data-v="unit" data-u="${u.id}"><span class="n">${u.no}</span><span class="nm">${u.name}</span><span class="wd">${learn(u).map(bn).join('・')}</span>
+  <span class="pips"><i class="${d2(u.id)?'on':''}">${d2(u.id)?'✓ ':''}例文 ${nx(u.id)}/${exOf(u.id).length}</i><i class="${d3(u.id)?'on':''}">${d3(u.id)?'✓ ':''}テスト</i></span></button>`).join('')}</div>
+  <h2>仕上げ</h2><div class="tot">
+  <div class="sheet"><b>一覧表の総合テスト</b><span class="mut">全30語から8語ほど。活用・接続・意味・訳を何も見ずに埋めます。${A.table?`最高 ${A.table.best}%`:''}</span><button class="sub" data-a="alltable">挑戦する</button></div>
+  <div class="sheet"><b>訳し分け総合</b><span class="mut">種類を混ぜて10問。どの助動詞が出るかわかりません。${A.mix?`最高 ${A.mix.best}%`:''}</span><button class="sub" data-a="mix">挑戦する</button></div>
+  <div class="sheet"><b>まぎらわしい語の識別</b><span class="mut">「なり・ぬ・る・らむ・し」など、同じ形の別の語を見分けます。${A.shiki?`最高 ${A.shiki.best}%`:''}</span><button class="sub" data-a="shiki">挑戦する</button></div>
+  <div class="sheet"><b>苦手の復習</b><span class="mut">${wk?`まちがえた問題が ${wk} 問たまっています。2回正解すると消えます。`:'まちがえた問題がここにたまります。今はありません。'}</span><button class="sub" data-a="weak" ${wk?'':'disabled'}>復習する</button></div></div>
+  <h2>提出用PDF</h2><div class="sheet pad"><p class="mut">学習の記録と、自分で書いた現代語訳をまとめます（白黒）。</p><div class="row"><input class="fld" id="p-name" style="flex:1 1 12em;width:auto" value="${esc(P.profile.name)}" placeholder="組・番号・氏名" aria-label="組・番号・氏名" autocomplete="off"><button class="main" data-a="pdf">PDFを作成して保存</button></div><p class="mut" id="p-msg" role="status" style="margin:10px 0 0"></p></div>
+  <p class="mut" style="margin-top:18px">記録の保存先：${ref?'あなたのアカウント（別の端末でも続きから）':'この端末のこのブラウザ（別の端末には引き継がれません）'}</p>`;
+  document.getElementById('p-name').oninput=e=>{P.profile={name:e.target.value};save()}}
+/* ---------- 一覧表 ---------- */
+let TV={ord:'imi',hide:{},open:{}};
+function table(){
+  const G1={未然形:'未然形',連用形:'連用形',終止形:'終止形'};
+  const key={imi:c=>c[3].replace('|',''),setsu:c=>c[2],kata:c=>c[6]}[TV.ord];
+  const KO=['四段型','下二段型','ナ変型','ラ変型','サ変型','形容詞型','形容動詞型','特殊型','無変化型'];
+  let L=TV.ord==='imi'?ORD_IMI.map(i=>JDM[i]):JD.slice();if(TV.ord==='kata')L.sort((a,b)=>KO.indexOf(a[6])-KO.indexOf(b[6]));
+  if(TV.ord==='setsu'){const S=['未然形','連用形','終止形','体言・連体形','体言','その他'];L.sort((a,b)=>S.indexOf(a[2])-S.indexOf(b[2]))}
+  const cell=(k,id,cls,h)=>{const hid=TV.hide[k]&&!TV.open[id];return`<td class="${cls}${hid?' hid':''}" ${TV.hide[k]?`data-a="peek" data-k="${id}" tabindex="0" ${hid?'aria-label="隠れています。押すと表示"':''}`:''}>${h}</td>`};
+  let rows='';for(let i=0;i<L.length;){let j=i;while(j<L.length&&key(L[j])===key(L[i]))j++;
+    for(let k=i;k<j;k++){const c=L[k];rows+=`<tr>${k===i?`<th class="kd" rowspan="${j-i}">${TV.ord==='setsu'&&/形$/.test(key(c))&&key(c).length===3?key(c)+'に接続':TV.ord==='imi'?c[3].replace('|','・'):key(c)}</th>`:''}<th class="bs">${c[1]}</th>${c[5].map((f,n)=>cell('f',c[0]+n,'f',f.split('・').join('<br>'))).join('')}<td>${c[6]}</td>${cell('c',c[0]+'c','cn','<div>'+c[7]+'</div>')}${cell('m',c[0]+'m','im',c[4].map((m,n)=>`<div><b>${m}</b>　<i>${c[8][n]}</i></div>`).join(''))}<td class="cn" style="font-size:14px;color:var(--mute)"><div>${c[9]}</div></td></tr>`}i=j}
+  const sl=document.querySelector('.tbs'),sx=sl?sl.scrollLeft:null,sy=sl?sl.scrollTop:0;
+  app.innerHTML=bar('home','トップ','助動詞一覧表（全30語）')+`<div class="sheet pad" style="margin-bottom:14px"><div class="row"><span class="mut">並べ方</span>${[['imi','意味の種類'],['setsu','接続'],['kata','活用の型']].map(([v,n])=>`<button class="chip ${TV.ord===v?'on':''}" data-a="ord" data-v="${v}">${n}</button>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><span class="mut">かくす</span>${[['f','活用'],['c','接続'],['m','意味と訳']].map(([v,n])=>`<button class="chip ${TV.hide[v]?'on':''}" aria-pressed="${!!TV.hide[v]}" data-a="hide" data-v="${v}">${n}</button>`).join('')}<span class="mut">かくした欄は、押すと1か所ずつ見えます。</span></div></div>
+  <div class="sheet scroll tbs" dir="ltr"><table class="big"><thead><tr><th>${{imi:'種類',setsu:'接続',kata:'活用の型'}[TV.ord]}</th><th>基本形</th>${FORMS.map(f=>`<th>${f[0]}</th>`).join('')}<th>活用の型</th><th>接続</th><th>意味と訳</th><th>注意</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="mut" style="margin-top:10px">右から左へ読みます。表の中を縦横に動かせます。活用形などの見出しと基本形は、動かしても見えたままです。（　）は限られた場合だけに使う形、○はその活用形がないことを表します。</p>`;
+  const s=document.querySelector('.tbs');s.scrollLeft=sx===null?s.scrollWidth:sx;s.scrollTop=sy}
+
+/* ---------- 縦書きの活用表 ----------
+   意味と訳が同じ語（る・らる など）は一組にまとめる。st＝出題中の問い（q）と位置（qi） */
+const groups=ids=>ids.reduce((a,id)=>{const c=JDM[id],g=a.find(g=>JDM[g[0]][4].join()===c[4].join()&&JDM[g[0]][8].join()===c[8].join()&&JDM[g[0]][3]===c[3]);g?g.push(id):a.push([id]);return a},[]);
+const gname=g=>g.map(bn).join('・');
+const vcard=(g,st)=>`<div class="vc">${vbody(g,st)}</div>`;
+function vbody(g,st){const see=(k,id,i)=>{if(!st)return 1;const j=st.q.findIndex(q=>q.k===k&&(k==='f'?q.id===id&&q.i===i:k==='c'?q.ids.includes(id):k==='t'?q.i===i:true));return j<st.qi?1:j===st.qi?2:0};
+  const c0=JDM[g[0]],hole='<b class="ho">？</b>',cs=uniq(g.map(id=>JDM[id][7]));
+  return`<table class="vk"><thead><tr><th>基本形</th>${FORMS.map(f=>`<th>${f[0]}</th>`).join('')}<th>活用の型</th></tr></thead><tbody>${g.map(id=>{const c=JDM[id];return`<tr><th>${c[1].replace('（','<br>（')}</th>${c[5].map((f,i)=>{const v=see('f',id,i);return`<td class="${v===2?'q':''}">${v===1?f.split('・').join('<br>'):v===2?hole:''}</td>`}).join('')}<td class="ty">${c[6]}</td></tr>`}).join('')}</tbody></table>
+  <div class="vx"><h4>接続</h4>${cs.map(t=>{const w=g.filter(id=>JDM[id][7]===t),v=see('c',w[0]);return`<p>${cs.length>1?`<b>${gname(w)}</b>　`:''}${v===1?t:v===2?hole:''}</p>`}).join('')}
+  <h4>意味</h4>${c0[4].map((m,i)=>{const a=see('m'),b=see('t',0,i);return a===1?`<p><b>${m}</b>　<i>${b===1?c0[8][i]:b===2?hole:''}</i></p>`:i?'':`<p>${a===2?hole:''}</p>`}).join('')}
+  ${st?'':uniq(g.map(id=>JDM[id][9])).map(t=>`<p class="nt">${t}</p>`).join('')}</div>`}
+/* 例文を訳すときに見る、活用・接続・意味・手がかりのまとめ */
+let FIG=false;
+const fig=u=>`<details class="sheet fig" ${FIG?'open':''}><summary>「${learn(UM[u]).map(bn).join('・')}」のまとめ　<span class="mut">活用・接続・意味・見分ける手がかり</span></summary><div class="vc">${groups(UM[u].ids).map(g=>vbody(g)).join('')}<table class="vk rt f2"><thead><tr><th>見分ける手がかり</th><th>判断</th></tr></thead><tbody>${RULES[u].r.map(r=>`<tr><td class="a"><div>${r[0]}</div></td><th>${r[1]}</th></tr>`).join('')}</tbody></table></div></details>`;
+const tipBox=(u,open)=>`<details class="tip" ${open?'open':''}><summary>見分けるてがかり</summary><ul class="tips">${UM[u].tips.map(t=>`<li>${t}</li>`).join('')}</ul></details>`;
+/* 見分け方の表（縦書き） */
+const rtab=u=>`<div class="vc"><table class="vk rt"><thead><tr><th>手がかり</th><th>判断</th><th>例</th></tr></thead><tbody>${RULES[u].r.map(r=>`<tr><td class="a"><div>${r[0]}</div></td><th>${r[1]}</th><td class="b"><div>${r[2]}</div></td></tr>`).join('')}</tbody></table></div>`;
+const toR=()=>document.querySelectorAll('.vc').forEach(e=>{e.scrollLeft=e.scrollWidth});
+function unit(){const u=UM[V.u],b=d2(u.id),t=P.test[u.id],L=exOf(u.id),i=UNITS.indexOf(u);
+  const todo=(n,ttl,done,lock,st,bt,ex='')=>`<div class="sheet todo ${done?'done':''} ${lock?'lock':''}"><span class="lv">Lv${n}</span><div><b>${ttl}</b><span class="mut">${lock?`Lv${n-1}を終えると挑戦できます`:st}</span></div><span class="bt">${lock?'':bt}</span>${lock?'':ex}</div>`;
+  const PH={cut:'区切り中',pos:'品詞分解中',sel:'訳し分け中',tr:'訳を書いている',cmp:'見直し中'};
+  app.innerHTML=bar('home','トップ',`${u.no}　${u.name}の助動詞`)+`<div class="play"><div>
+  ${todo(1,'典型例文を訳す',b,false,`品詞分解をしてから訳します（${nx(u.id)} / ${L.length} 文）`,'',`<div class="exl">${L.map(x=>{const s=P.sent[x.id]||{};return`<button data-a="go" data-v="sent" data-u="${u.id}" data-x="${x.id}"><span class="gm">${x.tk.map(k=>k.goal?`<mark>${k.w}</mark>`:k.w).join('')}</span><span class="st ${s.done?'ok':''}">${s.done?'✓ 完了':PH[s.ph]&&(s.ph!=='cut'||(s.cuts||[]).length)?PH[s.ph]:'未着手'}</span></button>`}).join('')}</div>`)}
+  ${todo(2,'訳し分けテスト',d3(u.id),false,t?`最高 ${t.best}%${t.best>=80?'　合格 ✓':'　80%で合格'}`:'別の文で、意味を見分けて訳せるか。80%で合格',`<button class="${d3(u.id)?'sub':'main'}" data-a="go" data-v="quiz" data-u="${u.id}" data-mode="unit">${t?'もう一度':'始める'}</button>`)}
+  ${i<UNITS.length-1?`<button class="sub" data-a="go" data-v="unit" data-u="${UNITS[i+1].id}">次：${UNITS[i+1].name} →</button>`:''}</div>
+  <div class="s sheet pad">${groups(u.ids).map(g=>vcard(g)).join('<hr>')}${tipBox(u.id,true)}</div></div>`;toR()}
+
+/* ---------- 一覧表の総合テスト ---------- */
+function mkCard(g){const q=[],asked=new Set();
+  g.forEach(id=>{const c=JDM[id],sib=JD.filter(x=>x[0]!==id),rel=sib.filter(x=>x[3]===c[3]||x[6]===c[6]);
+    const pool=uniq([...c[5],...mix(uniq(rel.flatMap(x=>x[5])).filter(f=>f!=='○'&&!c[5].includes(f)),id).slice(0,4),'○']);
+    FORMS.forEach((f,i)=>q.push({k:'f',id,i,t:`「${bn(id)}」の${f[0]}は？`,a:c[5][i],o:shuf(pool)}));
+    if(!asked.has(c[7])){asked.add(c[7]);const w=g.filter(x=>JDM[x][7]===c[7]);q.push({k:'c',id,ids:w,t:`「${gname(w)}」は、どんな語の下につく？`,a:c[7],o:shuf([c[7],...shuf(uniq(sib.map(x=>x[7]).filter(s=>s!==c[7]))).slice(0,3)])})}});
+  const c=JDM[g[0]],oth=JD.filter(x=>!g.includes(x[0])),nm=g.length>1?`「${gname(g)}」に共通する意味`:`「${gname(g)}」の意味`;
+  const ms=uniq(oth.flatMap(x=>x[4])).filter(m=>!c[4].includes(m)),ts=uniq(oth.flatMap(x=>x[8])).filter(t=>!c[8].includes(t));
+  q.push({k:'m',id:g[0],t:`${nm}をすべて選ぼう（${c[4].length}つ）`,a:c[4],o:shuf([...c[4],...shuf(ms).slice(0,Math.max(3,7-c[4].length))])});
+  c[4].forEach((m,i)=>q.push({k:'t',id:g[0],i,t:`「${m}」の訳し方は？`,a:c[8][i],o:shuf([...c[8],...shuf(ts).slice(0,Math.max(1,4-c[8].length))])}));
+  return q}
+function pickGroups(){const o=[];let n=0;for(const g of shuf(groups(ORD_IMI))){if(n>=8)break;o.push(g);n+=g.length}return o}
+function lv1(){
+  if(!G){const gs=pickGroups();G={gs,n:0,look:!V.all,q:mkCard(gs[0]),qi:0,bad:[],sel:[],ok:0,tot:0,miss:{}}}
+  const g=G.gs[G.n],ttl='一覧表の総合テスト',B=bar(V.all?'home':'unit',V.all?'トップ':'単元へ',ttl);
+  if(G.end){const r=Math.round(G.ok/G.tot*100),ms=Object.keys(G.miss),mg=groups(ms);
+    app.innerHTML=B+`<div class="sheet pad"><p class="rank">${r}<small>%</small></p><p>一度で正解できたのは ${G.ok} / ${G.tot} か所です。${ms.length?`あやしかった語：<b class="m">${ms.map(jlabel).join('、')}</b>`:'すべて一度で答えられました。'}</p><div class="row"><button class="${r<80?'main':'sub'}" data-a="relv1">もう一度</button></div></div>
+    ${ms.length?`<div class="sheet pad" style="margin-top:14px">${mg.map(x=>vcard(x)).join('<hr>')}</div>`:''}`;toR();return}
+  const PG=`<div class="prog"><i style="width:${(G.n+(G.look?0:G.qi/G.q.length))/G.gs.length*100}%"></i></div>`;
+  if(G.look){app.innerHTML=B+PG+`<div class="sheet pad" style="max-width:760px;margin:0 auto"><div class="row sb" style="margin-bottom:12px"><span class="mut" style="flex:1 1 14em">右から左へ、声に出して読もう。覚えたら隠して挑戦。</span><button class="main" data-a="hidego">隠して挑戦する</button></div>${vcard(g)}</div>`;toR();return}
+  const q=G.q[G.qi],bad=o=>G.bad.includes(o);let body;
+  if(q.k==='m')body=`<div class="rack">${q.o.map(o=>{const on=G.sel.includes(o);return`<button data-a="l1m" data-v="${o}" aria-pressed="${on}" class="vb ${G.shown?(q.a.includes(o)?'right':on?'wrong':''):on?(G.hit?'right':'on'):''}" ${G.shown?'disabled':''}><b>${o}</b></button>`}).join('')}</div>${G.shown?`<div class="fb"><p><b>正しくは「${q.a.join('」「')}」</b></p><button class="main" data-a="l1n">次へ</button></div>`:`<button class="main" style="margin-top:14px" data-a="l1ok" ${G.sel.length?'':'disabled'}>これで決定</button>`}`;
+  else body=`<div class="rack ${q.k==='f'?'big1':'long'}">${q.o.map(o=>`<button data-a="l1" data-v="${esc(o)}" class="vb ${bad(o)?'wrong':G.hit===o?'right':''}" ${bad(o)?'disabled':''}><b>${q.k==='f'?(o==='○'?'○':o.split('・').join('<br>')):o}</b>${o==='○'?'<small>なし</small>':''}</button>`).join('')}</div>`;
+  app.innerHTML=B+PG+`<div class="play"><div class="sheet pad"><p class="qk" style="margin:0 0 14px">${V.all&&["なり","たり"].includes(bn(q.id))?`<span class="mut">${JDM[q.id][3]}の</span>`:""}${q.t}</p>${body}${G.bad.length?'<p class="mut" style="margin-top:12px">ちがいます。もう一度選ぼう。</p>':''}</div><div class="s sheet pad tb">${vcard(g,{q:G.q,qi:G.qi})}</div></div>`;
+  toR();const h=app.querySelector('.ho'),v=app.querySelector('.vc');if(h){const x=h.getBoundingClientRect(),y=v.getBoundingClientRect();if(x.left<y.left+20)v.scrollLeft-=y.left-x.left+60}}
+function l1next(ok){const id=G.q[G.qi].id;G.tot++;if(ok)G.ok++;else G.miss[id]=1;G.bad=[];G.sel=[];G.shown=false;G.qi++;
+  if(G.qi>=G.q.length){G.n++;G.qi=0;if(G.n>=G.gs.length){G.end=true;const r=Math.round(G.ok/G.tot*100),K=P.all,k='table';K[k]={best:Math.max(r,(K[k]&&K[k].best)||0),done:true,at:Date.now()};save()}else{G.q=mkCard(G.gs[G.n]);G.look=!V.all}window.scrollTo(0,0)}render()}
+
+/* ---------- 選択肢の部品 ---------- */
+const T_POS={t:'単語',c:[{t:'自立語',c:[{t:'活用|する',c:[{t:'用言|<small>述語になる</small>',c:[{t:'ウ段|<small>言い切り</small>',c:[{L:'動詞'}]},{t:'「し」|<small>言い切り</small>',c:[{L:'形容詞'}]},{t:'「なり」|「たり」',c:[{L:'形容動詞'}]}]}]},
+  {t:'活用|しない',c:[{t:'体言|<small>主語になる</small>',c:[{L:'名詞'},{L:'代名詞'}]},{t:'主語に|ならない',c:[{t:'修飾語|になる',c:[{t:'用言を|修飾',c:[{L:'副詞'}]},{t:'体言を|修飾',c:[{L:'連体詞'}]}]},{t:'修飾語|ならない',c:[{t:'接続語|になる',c:[{L:'接続詞'}]},{t:'独立語|になる',c:[{L:'感動詞'}]}]}]}]}]},
+ {t:'付属語',c:[{t:'活用|する',c:[{L:'助動詞'}]},{t:'活用|しない',c:[{L:'助詞'}]}]}]};
+const T_JO={t:'助詞',c:[{t:'関係を|示す',c:[{t:'体言に|つく',c:[{L:'格助詞'}]},{t:'活用語に|つく',c:[{L:'接続助詞'}]}]},{t:'意味を|添える',c:[{t:'下に|かかる',c:[{L:'副助詞'}]},{t:'結びを|要求',c:[{L:'係助詞'}]},{t:'文末に|つく',c:[{L:'終助詞'}]},{t:'語調を|整える',c:[{L:'間投助詞'}]}]}]};
+const T_VK={t:'動詞の活用',c:[{t:'正格|活用',c:['四段','上二段','下二段','上一段','下一段'].map(L=>({L}))},{t:'変格|活用',c:['カ変','サ変','ナ変','ラ変'].map(L=>({L}))}]};
+const cl=(v,q,fb)=>!fb?'':q.a.includes(v)&&(v===q.a[0]||fb.pick===v)?'right':v===fb.pick?'wrong':'';
+const btn=(v,b,s,q,fb,c='vb')=>`<button class="${c} ${cl(v,q,fb)}" data-a="ans" data-v="${v}" ${fb?'disabled':''}><b>${b}</b>${s?`<small>${s}</small>`:''}</button>`;
+function tree(root,q,fb){const lv=[];let D=1;(function w(n,d){n.d=d;if(n.L){n.c0=n.c1=lv.length;lv.push(n);D=Math.max(D,d)}else{n.c.forEach(x=>w(x,d+1));n.c0=n.c[0].c0;n.c1=n.c[n.c.length-1].c1}})(root,1);
+  const N=lv.length;let h='';(function dr(n,sib,k){let s=`grid-column:${N-n.c1}/${N-n.c0+1};`;s+=sib>1?(k===0?'--l:0;--r:50%;':k===sib-1?'--l:50%;--r:0;':'--l:0;--r:0;'):'';
+    if(n.L){h+=`<div class="nd" style="${s}grid-row:${n.d}/${D+1}"><i class="dn"></i>${btn(n.L,n.L,'',q,fb)}</div>`;return}
+    h+=`<div class="nd ${n.d===1?'root':''}" style="${s}grid-row:${n.d}"><span class="lab">${n.t.split('|').join('<br>')}</span><i class="dn"></i></div>`;n.c.forEach((x,j)=>dr(x,n.c.length,j))})(root,1,0);
+  return`<div class="tree" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${h}</div>`}
+const rack=(L,q,fb)=>`<div class="rack">${L.map(([v,b,s])=>btn(v,b,s,q,fb)).join('')}</div>`;
+function jtable(q,fb){let h='',N=JD.length;const span=(k,r,c)=>{for(let i=0;i<N;){let j=i;while(j+1<N&&JD[j+1][k]===JD[i][k]&&JD[j+1][2]===JD[i][2])j++;const x=k===2&&/^..形$/.test(JD[i][2])?JD[i][2]+'に接続':JD[i][k];h+=`<div class="jc ${c}${k===2&&j-i>1?'':' v'}" style="grid-column:${i+1}/${j+2};grid-row:${r}">${x.split('|').join('<br>')}</div>`;i=j+1}};
+  span(2,1,'g1');span(3,2,'');JD.forEach((c,i)=>{h+=`<div class="jc" style="grid-column:${i+1};grid-row:3">${btn(c[0],c[1].replace(/（.*/,''),(c[1].match(/（(.*)）/)||[])[1],q,fb)}</div>`});
+  return`<p class="mut">接続で分けた表から、もとの形を選ぼう。横にスクロールできます。</p><div class="scroll" id="jw"><div class="jt" style="--n:${N}">${h}</div></div>`}
+function ytable(t,q,fb){const c=conj(t);const cell=(l,v,n,b)=>`<div class="yc yh">${l}</div>${b||`<div class="yc yv">${v}</div>`}<div class="yc yn">${n}</div>`;
+  return`<p class="mut">「${t.w}」の活用表です。文の中の形は、どの活用形だろう。</p><div class="yt">${cell('基本形',c.base,'下に続く語')}${cell('語幹',c.stem,'')}${FORMS.map(([f],k)=>cell(f,'',c.next[k],`<button class="yb ${cl(f,q,fb)}" data-a="ans" data-v="${f}" aria-label="${f}" ${fb?'disabled':''}>${c.ends[k].split('|').join('<br>')}</button>`)).join('')}${cell('種類',`<span style="font-size:14px">${c.kind}</span>`,'')}</div>`}
+function jytable(id,w,q,fb){const c=JDM[id],nx=['ず・む','けり・て','言い切る','とき','ども','命令'],cell=(l,b,n)=>`<div class="yc yh">${l}</div>${b}<div class="yc yn">${n}</div>`;
+  return`<p class="mut">「${bn(id)}」の活用表です。文の中の「${w}」は、どの活用形だろう。</p><div class="yt">${cell('基本形',`<div class="yc yv">${c[1].replace('（','<br>（')}</div>`,'下に続く語')}${FORMS.map(([f],k)=>cell(f,c[5][k]==='○'?'<div class="yc yv yo">○</div>':`<button class="yb ${cl(f,q,fb)}" data-a="ans" data-v="${f}" aria-label="${f}" ${fb?'disabled':''}>${c[5][k].split('・').join('<br>')}</button>`,c[5][k]==='○'?'':nx[k])).join('')}${cell('活用の型',`<div class="yc yv"><span style="font-size:14px">${c[6]}</span></div>`,'')}</div>`}
+const GYO=[...'アカサタナハマヤラワガザダバ'];
+function picker(q,t,fb,u){switch(q.ui){case'pos':return tree(T_POS,q,fb);case'pk':return tree(T_JO,q,fb);case'vk':return tree(T_VK,q,fb);
+  case'gyo':return rack(GYO.map(g=>[g+'行',g+'行']),q,fb);case'adj':return rack([['ク活用','ク活用','なる→〜くなる'],['シク活用','シク活用','なる→〜しくなる']],q,fb);
+  case'ytab':return ytable(t,q,fb);case'jcol':return jtable(q,fb);
+  case'jmean':return rack(JDM[t.col][4].map((m,i)=>[m,m,JDM[t.col][8][i].split('・')[0]]),q,fb)+tipBox(t.col==='なり断'&&u==='u11'?'u11':t.goal?u:(UNITS.find(x=>x.ids.includes(t.col))||{id:u}).id,false);
+  case'jform':return jytable(t.col,t.w,q,fb)}}
+/* 語ごとの問い */
+function qsOf(x,j,full){const t=x.tk[j],n=x.tk[j+1],qs=[{k:'品詞',ui:'pos',a:t.pos}],near=full||(n&&n.c==='助動');
+  if(t.c==='助動')qs.push({k:'基本形',ui:'jcol',a:[t.col]},...(JDM[t.col][4].length>1?[{k:'意味',ui:'jmean',a:t.means}]:[]),{k:'活用形',ui:'jform',a:t.forms});
+  else if(t.c==='助'){if(full)qs.push({k:'種類',ui:'pk',a:t.kinds})}
+  else if(near&&t.base){if(t.c==='動'){if(!t.kind.endsWith('変'))qs.push({k:'活用の行',ui:'gyo',a:[t.row]});qs.push({k:'活用の種類',ui:'vk',a:[t.kind]})}else if(t.c==='形')qs.push({k:'活用の種類',ui:'adj',a:[t.kind]});qs.push({k:'活用形',ui:'ytab',a:t.forms})}
+  return qs}
+const dsp=(q,v)=>q.ui==='jcol'?jlabel(v):v;
+
+/* ---------- Lv1 例文 ---------- */
+const STEP=['区切る','品詞分解','訳し分け','現代語訳','見直し'],PHX={cut:0,pos:1,sel:2,tr:3,cmp:4,end:5};
+const wordsOf=x=>x.tk.map((t,j)=>t.p?-1:j).filter(j=>j>=0);
+function newSent(x,old){return{ph:'cut',cuts:[],tries:0,cut1:0,wi:0,qi:0,ok:0,tot:0,miss:[],si:0,sel:[],text:(old&&old.text)||'',chk:[],done:!!(old&&old.done),full:true,paste:(old&&old.paste)||0,at:Date.now()}}
+const FX='<span class="sl fx" aria-hidden="true"></span>';
+function vsheet(x,S){let h='';const early=S.ph==='cut'||S.ph==='pos';
+  if(S.ph==='cut'){const cut=new Set(S.cuts),tr=new Set(gaps(x)),a=[];x.tk.forEach((t,ti)=>[...t.w].forEach(ch=>a.push({ch,p:t.p})));
+    a.forEach((c,j)=>{h+=`<span class="${c.p?'p':''}">${c.ch}</span>`;const n=a[j+1];if(n&&c.p&&!n.p&&'、。」'.includes(c.ch))h+=FX;if(n&&!c.p&&!n.p){const on=cut.has(j),z=S.judged?(tr.has(j)?(on?'ok':'miss'):on?'extra':''):on?'on':'';h+=`<span class="g ${z}" data-a="gap" data-j="${j}" role="button" tabindex="0" aria-label="${j+1}字目のあとで区切る" aria-pressed="${on}"></span>`}})}
+  else{const W=wordsOf(x),cur=S.ph==='pos'?W[S.wi]:S.ph==='sel'&&x.goals[S.si]?x.goals[S.si].j:-1;
+    x.tk.forEach((t,j)=>{if(t.p){if(!(j&&!x.tk[j-1].p&&'、。」'.includes(t.w)))h+=`<span class="p">${t.w}</span>${j&&'、。」'.includes(t.w)&&x.tk[j+1]&&!x.tk[j+1].p?FX:''}`;return}const n=x.tk[j+1],sl=n&&!n.p,tail=n&&n.p&&'、。」'.includes(n.w)?`<span class="p">${n.w}</span>${x.tk[j+2]&&!x.tk[j+2].p?FX:''}`:'',dn=S.ph!=='pos'||W.indexOf(j)<S.wi,lab=dn?t.short:'',H=Math.max([...t.w].length*1.04+(sl?.5:tail?(tail.includes('fx')?1.5:1):0),lab.length*.46+.25);
+      h+=`<span class="w ${j===cur?'cur':''} ${t.goal&&S.ph!=='pos'?'goal':''} ${S.miss.some(m=>m[0]===j)?'bad':''}" ${j===cur?'id="cur"':''} style="min-height:${H.toFixed(2)}em">${t.w}${sl?'<span class="sl"></span>':tail}<span class="lb">${lab}</span></span>`})}
+  return`<div class="s"><div class="sheet vt ${early?'':'sm'}" id="vt">${h}</div><p class="mut" style="margin:8px 4px 0">『${x.src.replace(/・.*/,'')}』${(x.src.match(/・.*/)||[''])[0].slice(1)}</p>${x.note||x.yomi?`<p class="mut" style="margin:4px 4px 0">${[x.note,x.yomi&&'読み　'+x.yomi].filter(Boolean).join('　')}</p>`:''}</div>`}
+let FX0=null;
+function sent(){const x=EXM[V.x];let S=P.sent[x.id];if(!S)S=P.sent[x.id]=newSent(x);const k=PHX[S.ph],L=exOf(x.u),i=L.indexOf(x);let q='';
+  if(S.ph==='cut')q=`<span class="qw">単語に区切ろう</span>`+(S.judged?`<div class="fb ${S.err?'':'good'}"><p><b>${S.err?`${S.err}か所ちがいます`:'区切りは完璧です'}</b><br>${S.err?'点線は入れ忘れ、うすい斜線は不要な区切りです。':'次は一語ずつ品詞を考えます。'}</p>${S.err?'<button class="sub" data-a="recut">もう一度</button>':''}<button class="main" data-a="topos">品詞分解へ</button></div>`
+    :`<p style="margin-top:10px">文字のあいだを押すと、朱の斜線が入ります。もう一度押すと消えます。「、」「。」のあとには、はじめから入っています。</p><div class="row"><button class="main" data-a="judge">区切りを判定</button><button class="sub" data-a="clear">全部消す</button></div>`);
+  else if(S.ph==='pos'){const W=wordsOf(x),j=W[S.wi],t=x.tk[j],qs=qsOf(x,j,S.full),qq=qs[S.qi],fb=V.fb;
+    q=`<div><span class="qw">${t.w}</span><span class="qk">の${qq.k}は？</span></div><div class="trail">${qs.map((y,n)=>n<S.qi?`<span class="${S.miss.some(m=>m[0]===j&&m[1]===y.k)?'x':''}">${dsp(y,y.a[0])}</span>`:n===S.qi?`<span class="now">${qq.k}？</span>`:'').join('')}</div>${picker(qq,t,fb,x.u)}
+    ${fb&&!fb.ok?`<div class="fb"><p><b>正解は「${dsp(qq,qq.a[0])}」</b><br>${t.w}：${t.desc}</p><button class="main" data-a="pnext">次へ</button></div>`:''}`}
+  else if(S.ph==='sel'){const g=x.goals[S.si],t=x.tk[g.j],fb=V.fb,o=mix(g.opts,x.id+S.si);
+    q=`<div><span class="qw">「${t.w}」</span><span class="qk">をふまえると、どう訳す？</span></div><p style="margin:8px 0 14px">${bn(t.col)}（${t.means[0]}・${t.forms[0]}）　<span class="mut">${JDM[t.col][8][JDM[t.col][4].indexOf(t.means[0])]}</span></p>
+    <div class="opts">${o.map(v=>`<button data-a="pick" data-v="${esc(v)}" class="${fb?(v===g.opts[0]?'right':v===fb.pick?'wrong':''):''}" ${fb?'disabled':''}>${v}</button>`).join('')}</div>${fb?`<div class="fb ${fb.ok?'good':''}"><p><b>${fb.ok?'正解です':'正解は「'+g.opts[0]+'」'}</b><br>${g.why}</p><button class="main" data-a="snext">次へ</button></div>`:''}`}
+  else if(S.ph==='tr')q=`<span class="qw">文全体を訳そう</span><p style="margin:10px 0">今の訳し分けを使って、自分の言葉で現代語訳を書きます。</p><div class="trail">${x.goals.map(g=>`<span>${x.tk[g.j].w}＝${x.tk[g.j].means[0]}</span>`).join('')}</div><textarea id="tr" rows="6" spellcheck="false" autocomplete="off" aria-label="現代語訳" placeholder="ここに現代語訳を書く">${esc(S.text)}</textarea><div class="row" style="margin-top:12px"><button class="main" data-a="cmp">書けたので訳例と比べる</button></div><p class="mut" id="tr-m" role="status" style="margin:10px 0 0"></p>`;
+  else{const all=x.goals.every((g,n)=>S.chk[n]!=null);q=`<span class="qw">${S.ph==='end'?'この例文は完了です':'訳例と比べよう'}</span><p class="mut" style="margin:14px 0 4px">自分の訳</p><p class="gm" style="white-space:pre-wrap">${esc(S.text)}</p><p class="mut" style="margin:14px 0 4px">訳例</p><p class="gm">${x.tr.replace(/【/g,'<mark>').replace(/】/g,'</mark>')}</p>
+    <p style="margin:18px 0 8px;font-weight:700">朱の部分を、自分の訳でも訳し出せましたか</p>${x.goals.map((g,n)=>`<div class="row" style="margin-bottom:9px"><span class="m" style="flex:1 1 9em;font-weight:700">${x.tk[g.j].w}（${x.tk[g.j].means[0]}）</span><button class="chip ${S.chk[n]===1?'right':''}" aria-pressed="${S.chk[n]===1}" data-a="chk" data-n="${n}" data-v="1">訳せた</button><button class="chip ${S.chk[n]===0?'wrong':''}" aria-pressed="${S.chk[n]===0}" data-a="chk" data-n="${n}" data-v="0">訳せなかった</button></div>`).join('')}
+    ${S.ph==='cmp'?`<div class="row" style="margin-top:14px"><button class="main" data-a="fin" ${all?'':'disabled'}>この例文を完了する</button><button class="sub" data-a="rewrite">訳を書き直す</button></div>`:`<div class="row" style="margin-top:14px">${nextBtn(x)}<button class="sub" data-a="redo">最初からやり直す</button></div><p class="mut" style="margin:12px 0 0">品詞分解の正答率 ${S.tot?Math.round(S.ok/S.tot*100):0}%${S.miss.length?`　まちがえた語：${uniq(S.miss.map(m=>x.tk[m[0]].w)).join('、')}`:''}</p>`}`}
+  const jw=document.getElementById('jw'),jx=jw&&V.fb?jw.scrollLeft:null,y0=scrollY;
+  app.innerHTML=bar('unit','単元へ',`${UM[x.u].name}　例文${i+1} / ${L.length}`)+steps(STEP,k)+`<div class="play"><div class="sheet pad">${q}</div>${vsheet(x,S)}</div>${fig(x.u)}`;
+  const fg=app.querySelector('.fig'),fv=fg.querySelector('.vc');fv.scrollLeft=FX0===null?fv.scrollWidth:FX0;fv.onscroll=()=>{FX0=fv.scrollLeft};fg.ontoggle=()=>{FIG=fg.open;fit();if(FIG)fv.scrollLeft=FX0===null?fv.scrollWidth:FX0};
+  scrollTo(0,y0);const w=document.getElementById('jw');if(w){w.scrollLeft=jx===null?w.scrollWidth:jx;const r=w.querySelector('.right');if(r&&V.fb){const a=r.getBoundingClientRect(),b=w.getBoundingClientRect();if(a.left<b.left||a.right>b.right)w.scrollLeft+=a.left-b.left-b.width/2}}
+  const c=document.getElementById('cur'),v=document.getElementById('vt');if(c){const a=c.getBoundingClientRect(),b=v.getBoundingClientRect();if(a.left<b.left+30||a.right>b.right-30)v.scrollLeft+=(a.left+a.right-b.left-b.right)/2}
+  const ta=document.getElementById('tr');if(ta)ta.oninput=()=>{S.text=ta.value;S.at=Date.now();clearTimeout(sT);sT=setTimeout(save,500)}}
+let sT=0;
+const nextBtn=x=>{const n=exOf(x.u).find(y=>!dx(y.id));return n?`<button class="main" data-a="go" data-v="sent" data-u="${x.u}" data-x="${n.id}">次の例文へ</button>`:`<button class="main" data-a="go" data-v="quiz" data-u="${x.u}" data-mode="unit">Lv2 訳し分けテストへ</button>`};
+const stamp=S=>{S.at=Date.now();save()};
+function posNext(){const x=EXM[V.x],S=P.sent[x.id],W=wordsOf(x);V.fb=null;S.qi++;if(S.qi>=qsOf(x,W[S.wi],S.full).length){S.qi=0;S.wi++}if(S.wi>=W.length){S.ph='sel';S.si=0}stamp(S);render()}
+
+/* ---------- 訳し分けテスト ---------- */
+const auxOpts=(t,id)=>{const c=JDM[t.col],o=JD.filter(d=>d[0]!==t.col),k=d=>d[1]===c[1]?0:d[5].some(f=>variants(f).includes(t.w))?1:d[5].some(f=>variants(f).some(v=>v[0]===t.w[0]))?2:d[6]===c[6]?3:4,m=mix(o.map(d=>d[0]),id);
+  return[t.col,...m.map((v,i)=>[k(JDM[v]),i,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,5).map(a=>a[2])]};
+function quiz(){
+  if(!G){let L;if(V.mode==='unit'){const t=shuf(itemsOf(V.u,'t')),e=shuf(itemsOf(V.u,'e'));L=shuf([...t,...e.slice(0,Math.max(0,8-t.length))])}
+    else if(V.mode==='weak')L=shuf(weakList()).slice(0,10);
+    else{const by=shuf(UNITS.map(u=>u.id));L=by.slice(0,10).map(u=>shuf([...itemsOf(u,'t'),...itemsOf(u,'e')])[0])}
+    G={L,n:0,s:0,log:[],cur:[]}}
+  const ttl=V.mode==='unit'?`${UM[V.u].name}　Lv2 訳し分けテスト`:V.mode==='weak'?'苦手の復習':'訳し分け総合',B=bar(V.mode==='unit'?'unit':'home',V.mode==='unit'?'単元へ':'トップ',ttl);
+  if(!G.L.length)return go('home');
+  if(G.n>=G.L.length){const T=G.log.flat(),ok=T.filter(r=>r.ok).length,r=Math.round(ok/T.length*100);
+    if(!G.saved){G.saved=true;const K=V.mode==='unit'?P.test:P.all,k=V.mode==='unit'?V.u:V.mode;K[k]={best:Math.max(r,(K[k]&&K[k].best)||0),n:((K[k]&&K[k].n)||0)+1,at:Date.now()};save()}
+    app.innerHTML=B+`<div class="sheet pad"><p class="rank">${r}<small>%</small></p><p>${T.length}問中 ${ok}問正解。${V.mode==='unit'?(r>=80?'合格です。':'80%で合格です。まちがえた文の根拠を読んで、もう一度挑戦しよう。'):''}</p><div class="row"><button class="sub" data-a="requiz">もう一度</button><button class="main" data-a="go" data-v="${V.mode==='unit'?'unit':'home'}" data-u="${V.u||''}">${V.mode==='unit'?'単元へ戻る':'トップへ戻る'}</button></div></div>
+    <h2>ふり返り</h2><div class="sheet pad">${G.L.map((id,n)=>{const t=ITEMS[id];return`<div class="rv"><p class="gm" style="margin:0">${t.html} <small class="mut">（${t.src}）</small></p><p style="margin:4px 0 0">${bn(t.col)}（${t.means[0]}・${t.forms[0]}）→ <b>${t.opts[0]}</b><br><span class="mut">${t.why}</span></p>${G.log[n].filter(l=>!l.ok).map(l=>`<p class="mut" style="margin:2px 0 0;color:var(--shu)">✕ ${l.k}を「${esc(l.pick)}」と答えた</p>`).join('')}</div>`}).join('')}</div>`;return}
+  const id=G.L[G.n],t=ITEMS[id],fb=G.fb,mu=JDM[t.col][4].length>1,Q=[...(V.mode==='mix'||t.u==='u11'?[{k:'助動詞',ui:'jcol',a:[t.col]}]:[]),...(mu?[{k:'意味',ui:'jmean',a:t.means}]:[]),{k:'活用形',ui:'jform',a:t.forms},{k:'訳',ui:'tr',a:[t.opts[0]]}],q=Q[G.s],c=JDM[t.col];G.Q=Q;
+  const pick=q.ui==='jcol'?`<p class="mut">どの助動詞の活用した形だろう。</p><div class="rack aux">${mix(auxOpts(t,id),id+'c').map(v=>{const d=JDM[v],dup=JD.filter(x=>x[1]===d[1]).length>1;return btn(v,bn(v),dup?d[3].replace('|',''):'',q,fb)}).join('')}</div>`
+   :q.ui==='tr'?`<div class="opts">${mix(t.opts,id).map(v=>`<button data-a="ans" data-v="${esc(v)}" class="${cl(v,q,fb)}" ${fb?'disabled':''}>${v}</button>`).join('')}</div>`
+   :q.ui==='jform'?jytable(t.col,t.w,q,fb):rack(c[4].map(m=>[m,m]),q,fb);
+  const last=G.s===Q.length-1;
+  app.innerHTML=B+`<div class="prog"><i style="width:${(G.n+G.s/Q.length)/G.L.length*100}%"></i></div><div class="play"><div class="sheet pad"><p class="mut">${G.n+1} / ${G.L.length} 文目</p><div><span class="qw">「${t.w}」</span><span class="qk">${q.ui==='tr'?'をふまえた訳は？':`の${q.k}は？`}</span></div><div class="trail">${Q.map((y,n)=>n<G.s?`<span class="${G.cur[n]&&!G.cur[n].ok?'x':''}">${dsp(y,y.a[0])}</span>`:'').join('')}</div>${pick}
+  ${fb&&(last||!fb.ok)?`<div class="fb ${fb.ok?'good':''}"><p><b>${fb.ok?'正解です':'正解は「'+dsp(q,q.a[0])+'」'}</b><br>${last||q.ui==='jmean'?t.why:`${t.w}：${bn(t.col)}の${t.forms[0]}`}</p><button class="main" data-a="qnext">次へ</button></div>`:''}</div>
+  <div class="s"><div class="sheet vt" style="--h:400px">${t.html}</div><p class="mut" style="margin:8px 4px 0">${t.src}${t.note?`　<b>注</b> ${t.note}`:''}</p></div></div>`}
+function qNext(){G.fb=null;G.s++;if(G.s>=G.Q.length){const ok=G.cur.every(r=>r.ok);weak(G.L[G.n],ok);G.log[G.n]=G.cur;G.cur=[];G.s=0;G.n++;save();window.scrollTo(0,0)}render()}
+
+/* ---------- 識別 ---------- */
+function shiki(){if(!G)G={L:shuf(SHIKI).slice(0,12),n:0,ok:0,log:[]};const B=bar('home','トップ','まぎらわしい語の識別');
+  if(G.n>=G.L.length){const r=Math.round(G.ok/G.L.length*100);if(!G.saved){G.saved=true;P.all.shiki={best:Math.max(r,(P.all.shiki||{}).best||0),at:Date.now()};save()}
+    app.innerHTML=B+`<div class="sheet pad"><p class="rank">${r}<small>%</small></p><p>${G.L.length}問中 ${G.ok}問正解。</p><div class="row"><button class="main" data-a="requiz">もう一度</button><button class="sub" data-a="go" data-v="home">トップへ戻る</button></div></div><h2>ふり返り</h2><div class="sheet pad">${G.L.map((s,n)=>`<div class="rv"><p class="gm" style="margin:0">${s[1].replace('[','<mark>').replace(']','</mark>')} <small class="mut">（${s[4]}）</small></p><p style="margin:4px 0 0">${G.log[n]===s[2]?'○':'<span style="color:var(--shu)">✕</span>'} <b>${SK[s[0]][s[2]]}</b><br><span class="mut">${s[3]}</span></p></div>`).join('')}</div>`;return}
+  const s=G.L[G.n],fb=G.fb,w=s[1].match(/\[(.+?)\]/)[1];
+  app.innerHTML=B+`<div class="prog"><i style="width:${G.n/G.L.length*100}%"></i></div><div class="play"><div class="sheet pad"><p class="mut">${G.n+1} / ${G.L.length} 問目</p><p><span class="qw">「${w}」</span><span class="qk">の正体は？</span></p><div class="opts">${SK[s[0]].map((o,i)=>`<button data-a="sk" data-v="${i}" class="${fb?(i===s[2]?'right':i===fb.pick?'wrong':''):''}" ${fb?'disabled':''}>${o}</button>`).join('')}</div>${fb?`<div class="fb ${fb.ok?'good':''}"><p><b>${fb.ok?'正解です':'正解は「'+SK[s[0]][s[2]]+'」'}</b><br>${s[3]}</p><button class="main" data-a="sknext">次へ</button></div>`:''}</div>
+  <div class="s"><div class="sheet vt" style="--h:400px">${s[1].replace('[','<mark>').replace(']','</mark>')}</div><p class="mut" style="margin:8px 4px 0">${s[4]}</p></div></div>`}
+
+/* ---------- 操作 ---------- */
+const later=(f,g)=>setTimeout(()=>{if(g())f()},720);
+/* 正誤のしるし：○は筆で描くように、✕は二画で入る */
+let mT=0;function mark(ok,txt=''){const o=document.querySelector('.mk');if(o)o.remove();
+  const d=document.createElement('div');d.className='mk '+(ok?'o':'x');d.setAttribute('role','status');
+  d.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true">${ok?'<path pathLength="1" d="M60 14C32 14 14 35 14 61s20 45 47 45 45-20 45-46S86 15 56 15"/>':'<path pathLength="1" d="M24 22 98 98"/><path pathLength="1" class="b" d="M97 23 23 97"/>'}</svg><b>${txt||(ok?'正解':'不正解')}</b>`;
+  const p=app.querySelector('.play>.sheet.pad:not(.s)'),q=p&&p.getBoundingClientRect(),h=innerHeight;
+  if(q){const t=Math.max(q.top,0),b=Math.min(q.bottom,h);d.style.left=(q.left+q.width/2)+'px';d.style.top=Math.min(Math.max((t+b)/2,110),h-110)+'px'}
+  document.body.append(d);clearTimeout(mT);mT=setTimeout(()=>d.remove(),ok?900:1150)}
+const ACT={
+ go:e=>go(e.v,{u:e.u||undefined,x:e.x,mode:e.mode}),
+ alltable:()=>go('lv1',{all:1}),mix:()=>go('quiz',{mode:'mix'}),weak:()=>go('quiz',{mode:'weak'}),shiki:()=>go('shiki'),
+ ord:e=>{TV.ord=e.v;document.querySelector('.tbs').remove();render()},hide:e=>{TV.hide[e.v]=!TV.hide[e.v];TV.open={};render()},peek:e=>{TV.open[e.k]=!TV.open[e.k];render()},
+ relv1:()=>{G=null;render();scrollTo(0,0)},requiz:()=>{G=null;render();scrollTo(0,0)},hidego:()=>{G.look=false;render();scrollTo(0,0)},
+ nextx:()=>{const x=exOf(V.u).find(x=>!dx(x.id));x?go('sent',{u:V.u,x:x.id}):go('unit',{u:V.u})},
+ l1:e=>{if(G.hit)return;const q=G.q[G.qi];if(e.v===q.a){const g=G;G.hit=e.v;render();mark(true);later(()=>{G.hit=null;l1next(!G.bad.length)},()=>G===g)}else{G.bad.push(e.v);render();mark(false)}},
+ l1m:e=>{if(G.hit)return;const i=G.sel.indexOf(e.v);i<0?G.sel.push(e.v):G.sel.splice(i,1);render()},
+ l1ok:()=>{const q=G.q[G.qi],ok=G.sel.length===q.a.length&&q.a.every(m=>G.sel.includes(m));if(G.hit)return;if(ok){const g=G;G.hit=true;render();mark(true);later(()=>{G.hit=null;l1next(true)},()=>G===g)}else{G.shown=true;render();mark(false)}},l1n:()=>l1next(false),
+ gap:e=>{const S=P.sent[V.x];if(S.judged)return;const j=+e.j,i=S.cuts.indexOf(j);i<0?S.cuts.push(j):S.cuts.splice(i,1);const g=app.querySelector(`.g[data-j="${j}"]`);g.classList.toggle('on',i<0);g.setAttribute('aria-pressed',i<0);stamp(S)},
+ clear:()=>{const S=P.sent[V.x];S.cuts=[];stamp(S);render()},recut:()=>{const S=P.sent[V.x];S.judged=false;S.cuts=[];stamp(S);render()},
+ judge:()=>{const x=EXM[V.x],S=P.sent[x.id],t=gaps(x);S.err=t.filter(j=>!S.cuts.includes(j)).length+S.cuts.filter(j=>!t.includes(j)).length;S.judged=true;if(!S.tries++)S.cut1=S.err;stamp(S);render();mark(!S.err,S.err?`${S.err}か所ちがう`:'完璧')},
+ topos:()=>{const S=P.sent[V.x];S.ph='pos';stamp(S);render()},
+ ans:e=>{if(V.v==='quiz'){if(G.fb)return;const q=G.Q[G.s],ok=q.a.includes(e.v);G.cur[G.s]={k:q.k,pick:dsp(q,e.v),ok};G.fb={pick:e.v,ok};render();mark(ok);const g=G,s=G.s,n=G.n;if(ok&&s<G.Q.length-1)later(qNext,()=>G===g&&G.s===s&&G.n===n&&G.fb);return}
+   if(V.fb)return;const x=EXM[V.x],S=P.sent[x.id],j=wordsOf(x)[S.wi],q=qsOf(x,j,S.full)[S.qi],ok=q.a.includes(e.v);S.tot++;ok?S.ok++:S.miss.push([j,q.k,e.v]);const f=V.fb={pick:e.v,ok};stamp(S);render();mark(ok);if(ok)later(posNext,()=>V.fb===f)},
+ pnext:posNext,qnext:qNext,
+ pick:e=>{if(V.fb)return;const x=EXM[V.x],S=P.sent[x.id],g=x.goals[S.si],ok=e.v===g.opts[0];S.sel[S.si]=ok?1:0;weak(`e:${x.id}:${S.si}`,ok);V.fb={pick:e.v,ok};stamp(S);render();mark(ok)},
+ snext:()=>{const x=EXM[V.x],S=P.sent[x.id];V.fb=null;S.si++;if(S.si>=x.goals.length)S.ph='tr';stamp(S);render()},
+ cmp:()=>{const S=P.sent[V.x];if([...S.text.trim()].length<6){document.getElementById('tr-m').textContent='文全体の訳を書いてから比べよう。';return}S.ph='cmp';S.chk=[];stamp(S);render()},
+ chk:e=>{const S=P.sent[V.x];S.chk[+e.n]=+e.v;if(e.v==='0')weak(`e:${V.x}:${e.n}`,false);stamp(S);render()},
+ rewrite:()=>{const S=P.sent[V.x];S.ph='tr';stamp(S);render()},fin:()=>{const S=P.sent[V.x];S.ph='end';S.done=true;stamp(S);render();scrollTo(0,0)},
+ redo:async()=>{const x=EXM[V.x];if(P.sent[x.id].text&&!await ask('最初からやり直しますか','完了の記録と、書いた訳は残ります。'))return;P.sent[x.id]=newSent(x,P.sent[x.id]);save();render()},
+ sk:e=>{if(G.fb)return;const s=G.L[G.n],ok=+e.v===s[2];if(ok)G.ok++;G.log[G.n]=+e.v;G.fb={pick:+e.v,ok};render();mark(ok)},sknext:()=>{G.fb=null;G.n++;render()},
+ pdf:()=>makePdf()};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset)});
+app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.a&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click()}});
+function ask(t,b){return new Promise(r=>{const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="sheet dlg" role="dialog" aria-modal="true"><h3 style="margin:0 0 8px">${t}</h3><p>${b}</p><div class="row" style="justify-content:flex-end"><button class="sub">やめる</button><button class="main">はい</button></div></div>`;document.body.append(d);const [n,y]=d.querySelectorAll('button');y.focus();n.onclick=()=>{d.remove();r(false)};y.onclick=()=>{d.remove();r(true)}})}
+/* 訳の貼り付けは、姉妹アプリと同じく使えない */
+let tT=0;function toast(m){let d=document.querySelector('.toast');if(!d){d=document.createElement('div');d.className='toast';d.setAttribute('role','status');document.body.append(d)}d.textContent=m;clearTimeout(tT);tT=setTimeout(()=>d.remove(),2400)}
+const noP=e=>{if(e.target.id!=='tr')return;e.preventDefault();const S=P.sent[V.x];S.paste=(S.paste||0)+1;stamp(S);toast('貼り付けは使えません。自分の言葉で訳そう。')};
+['paste','drop'].forEach(k=>document.addEventListener(k,noP,true));
+
+/* ---------- 提出用PDF（白黒） ---------- */
+function loadJs(){return new Promise((r,j)=>{if(window.jspdf)return r(window.jspdf);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>window.jspdf?r(window.jspdf):j(new Error('jspdf'));s.onerror=()=>j(new Error('jspdf'));document.head.append(s)})}
+function drawPages(name){const W=1240,H=1754,M=90,FM='"Shippori Mincho",serif',FG='"Zen Kaku Gothic New",sans-serif',pg=[];let x,y;
+  const np=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';pg.push(c);y=M+20};
+  const lines=(s,f,w)=>{x.font=f;const o=[];for(const p of String(s).split('\n')){let l='';for(const ch of p){if(x.measureText(l+ch).width>w){o.push(l);l=ch}else l+=ch}o.push(l)}return o};
+  const put=(L,f,c,lh,x0)=>{x.font=f;x.fillStyle=c;L.forEach(l=>{x.fillText(l,x0,y);y+=lh})},rule=(c='#bbb')=>{x.strokeStyle=c;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke()};
+  np();put(['スパルタカス古典〜助動詞編〜　学習の記録'],`800 38px ${FM}`,'#000',50,M);const d=new Date();put([`${name}　　${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`],`500 21px ${FG}`,'#333',44,M);
+  const cx=[M,M+70,M+560,M+760];x.font=`700 18px ${FG}`;x.fillStyle='#000';['','種類','Lv1 例文','Lv2 テスト'].forEach((t,i)=>x.fillText(t,cx[i],y));y+=14;rule('#000');y+=32;
+  UNITS.forEach(u=>{const T=P.test[u.id];x.font=`500 19px ${FG}`;x.fillStyle='#000';[u.no,`${u.name}`,`${nx(u.id)} / ${exOf(u.id).length}`,T?`${T.best}%${T.best>=80?'　合格':''}`:'—'].forEach((t,i)=>x.fillText(t,cx[i],y));y+=14;rule();y+=30});
+  y+=16;const A=P.all,ps=Object.values(P.sent).reduce((a,s)=>a+(s.paste||0),0);put([`総合：一覧表 ${A.table?A.table.best+'%':'—'}　訳し分け ${A.mix?A.mix.best+'%':'—'}　識別 ${A.shiki?A.shiki.best+'%':'—'}　残っている苦手 ${weakList().length}問`,`訳の欄への貼り付けの試み：${ps}回`],`500 19px ${FG}`,'#000',34,M);
+  let head='';const ex=EX.filter(e=>P.sent[e.id]&&P.sent[e.id].text.trim());if(ex.length)np();
+  ex.forEach(e=>{const S=P.sent[e.id],f1=`600 22px ${FM}`,f2=`500 20px ${FG}`,f3=`500 17px ${FG}`,w=W-2*M-20;
+    const a=lines(e.text+`（${e.src}）`,f1,w),b=lines('訳　'+S.text.trim(),f2,w),g=lines(e.goals.map((g,k)=>{const t=e.tk[g.j];return`${t.w}＝${bn(t.col)}・${t.means[0]}・${t.forms[0]}［訳し分け${S.sel[k]==null?'—':S.sel[k]?'○':'×'}・自己評価${S.chk[k]==null?'—':S.chk[k]?'○':'×'}］`}).join('　')+`　品詞分解 ${S.tot?Math.round(S.ok/S.tot*100)+'%':'—'}${S.miss.length?'（まちがえた語：'+uniq(S.miss.map(m=>e.tk[m[0]].w)).join('、')+'）':''}${S.done?'':'　※途中'}`,f3,w);
+    const nh=head!==e.u,h=(nh?56:0)+a.length*34+b.length*32+g.length*27+36;if(y+h>H-M)np();
+    if(nh){head=e.u;y+=10;put([`${UM[e.u].no}　${UM[e.u].name}`],`800 24px ${FM}`,'#000',46,M)}
+    put(a,f1,'#000',34,M+20);put(b,f2,'#000',32,M+20);put(g,f3,'#555',27,M+20);y-=6;rule();y+=34});
+  pg.forEach((c,i)=>{const g=c.getContext('2d');g.font=`500 16px ${FG}`;g.fillStyle='#555';g.textAlign='center';g.fillText(`${i+1} / ${pg.length}`,W/2,H-40)});return pg}
+async function makePdf(){const m=document.getElementById('p-msg'),b=app.querySelector('[data-a=pdf]'),name=P.profile.name.trim();if(!name){m.textContent='組・番号・氏名を入力してください。';document.getElementById('p-name').focus();return}
+  b.disabled=true;m.textContent='PDFを作成しています…';
+  try{const dl=window.claude&&typeof window.claude.use==='function'?await window.claude.use('downloads'):null;const {jsPDF}=await loadJs();
+    const all=EX.map(e=>e.text+e.src).join('')+UNITS.map(u=>u.name).join('')+JD.flatMap(c=>[c[1],...c[4]]).join('')+Object.values(P.sent).map(s=>s.text).join('')+name+'スパルタカス編〜共直前古典助動詞の訳し分け学習記録年月日種類表例文合格総合一覧識別残苦手問貼付試回品詞分解語途中自己評価形0123456789%/○×―';
+    try{await Promise.all(['600 22px "Shippori Mincho"','800 24px "Shippori Mincho"','500 20px "Zen Kaku Gothic New"','700 18px "Zen Kaku Gothic New"'].map(f=>document.fonts.load(f,all)))}catch(e){}
+    const doc=new jsPDF({unit:'mm',format:'a4',compress:true});drawPages(name).forEach((c,i)=>{if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.88),'JPEG',0,0,210,297)});
+    const blob=doc.output('blob'),fn=`スパルタカス古典_助動詞編_${name.replace(/[\\/:*?"<>|\s]+/g,'_')}.pdf`;
+    if(dl)await dl.save({filename:fn,data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+    m.textContent=`「${fn}」を保存しました。`}
+  catch(e){m.textContent=e&&e.code==='declined'?'保存を取りやめました。':'PDFを保存できませんでした。通信を確かめるか、ブラウザで開いてもう一度お試しください。'}finally{b.disabled=false}}
+
+/* ---------- 起動（版が新しくなっても、いた画面に戻る） ---------- */
+const hot=window.claude&&window.claude.hot;
+const boot=d=>{if(d&&d.V&&['home','table','unit','lv1','sent','quiz','shiki'].includes(d.V.v)){V=d.V;delete V.fb;G=d.r===2?d.G||null:null;if(G)G.hit=null}render()};
+if(hot&&hot.snapshot)hot.snapshot(()=>JSON.parse(JSON.stringify({V,G,r:2})));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+
+}
+</script>
+</body>
+</html>
